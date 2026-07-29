@@ -193,7 +193,7 @@
     .fallback-bars { display: grid; gap: 12px; margin-top: 28px; }
     .fallback-bar { display: grid; grid-template-columns: 86px 1fr 72px; align-items: center; gap: 12px; color: var(--muted); font-size: 12px; font-weight: 700; }
     .fallback-bar span:nth-child(2) { height: 10px; background: linear-gradient(90deg, var(--blue) var(--value), #e4ebf0 var(--value)); border-radius: 999px; }
-    .report-open { position: absolute; inset: auto 32px 32px auto; min-height: 42px; padding: 0 17px; color: var(--white); background: rgba(8, 26, 51, .9); border: 1px solid rgba(255,255,255,.24); border-radius: 9px; font: inherit; font-size: 14px; font-weight: 750; cursor: pointer; backdrop-filter: blur(10px); transition: background .2s ease, transform .2s ease; }
+    .report-open { position: absolute; inset: auto 32px 32px auto; display: inline-flex; align-items: center; min-height: 42px; padding: 0 17px; color: var(--white); background: rgba(8, 26, 51, .9); border: 1px solid rgba(255,255,255,.24); border-radius: 9px; font: inherit; font-size: 14px; font-weight: 750; text-decoration: none; cursor: pointer; backdrop-filter: blur(10px); transition: background .2s ease, transform .2s ease; }
     .report-open:hover { background: var(--blue); transform: translateY(-2px); }
     .report-thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 16px; }
     .report-thumb { padding: 0; background: var(--white); border: 2px solid transparent; border-radius: 8px; cursor: pointer; overflow: hidden; opacity: .72; transition: opacity .2s ease, border-color .2s ease, transform .2s ease; }
