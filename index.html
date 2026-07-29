@@ -123,7 +123,11 @@
     .hero-visual::before, .hero-visual::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(2px); }
     .hero-visual::before { width: 170px; height: 170px; top: -54px; right: -46px; background: rgba(62, 198, 196, .13); }
     .hero-visual::after { width: 110px; height: 110px; bottom: -35px; left: -35px; background: rgba(114, 167, 255, .13); }
-    .hero-logo { width: 250px; max-height: 185px; margin: -15px auto 8px; object-fit: contain; filter: drop-shadow(0 12px 30px rgba(62, 198, 196, .12)); }
+    .hero-brand { margin: -8px auto 26px; text-align: center; }
+    .hero-brand-mark { display: grid; place-items: center; width: 66px; height: 66px; margin: 0 auto 10px; color: var(--navy); background: var(--cyan); border: 7px solid rgba(255,255,255,.95); border-radius: 50% 50% 50% 10px; box-shadow: 0 14px 30px rgba(0,0,0,.22); transform: rotate(-45deg); }
+    .hero-brand-mark::after { content: ""; width: 17px; height: 17px; background: var(--navy); border: 5px solid var(--white); border-radius: 50%; }
+    .hero-brand-name { color: var(--white); font-size: 38px; font-weight: 850; letter-spacing: .18em; line-height: 1; text-transform: uppercase; text-shadow: 0 8px 25px rgba(0,0,0,.28); }
+    .hero-brand-tagline { margin-top: 9px; color: #bcd0df; font-size: 10px; font-weight: 750; letter-spacing: .15em; text-transform: uppercase; }
     .visual-kicker { margin: 0 0 32px; color: #bcd0df; text-align: center; font-size: 14px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
     .priority-list { display: grid; gap: 12px; }
     .priority-row { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 14px; padding: 15px; background: rgba(255, 255, 255, .07); border-radius: 12px; }
@@ -171,7 +175,24 @@
     .check-list li::before { content: "✓"; position: absolute; left: 0; color: var(--blue); font-weight: 900; }
     .report-frame { position: relative; padding: 18px; background: var(--white); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); transform: perspective(1200px) rotateY(-2deg); transition: transform .35s ease, box-shadow .35s ease; }
     .report-frame:hover { transform: perspective(1200px) rotateY(0) translateY(-4px); box-shadow: 0 28px 70px rgba(16, 42, 67, .16); }
-    .report-frame img { width: 100%; border-radius: 10px; }
+    .report-frame img { width: 100%; min-height: 520px; border-radius: 10px; object-fit: cover; object-position: top; background: #eef3f7; }
+    .report-fallback {
+      display: none;
+      min-height: 520px;
+      padding: 38px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    .report-frame.image-missing img { display: none; }
+    .report-frame.image-missing .report-fallback { display: block; }
+    .report-fallback-label { color: var(--blue); font-size: 12px; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+    .report-fallback h3 { margin: 18px 0 8px; font-size: 28px; }
+    .report-fallback p { font-size: 15px; }
+    .fallback-summary { margin-top: 28px; padding: 22px; background: var(--mist); border-left: 4px solid var(--cyan); border-radius: 8px; }
+    .fallback-bars { display: grid; gap: 12px; margin-top: 28px; }
+    .fallback-bar { display: grid; grid-template-columns: 86px 1fr 72px; align-items: center; gap: 12px; color: var(--muted); font-size: 12px; font-weight: 700; }
+    .fallback-bar span:nth-child(2) { height: 10px; background: linear-gradient(90deg, var(--blue) var(--value), #e4ebf0 var(--value)); border-radius: 999px; }
     .report-open { position: absolute; inset: auto 32px 32px auto; min-height: 42px; padding: 0 17px; color: var(--white); background: rgba(8, 26, 51, .9); border: 1px solid rgba(255,255,255,.24); border-radius: 9px; font: inherit; font-size: 14px; font-weight: 750; cursor: pointer; backdrop-filter: blur(10px); transition: background .2s ease, transform .2s ease; }
     .report-open:hover { background: var(--blue); transform: translateY(-2px); }
     .report-thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 16px; }
@@ -269,7 +290,7 @@
       .hero-inner { min-height: 0; gap: 46px; padding-block: 58px; }
       .hero-copy > p { font-size: 18px; }
       .hero-visual { padding: 28px 20px; }
-      .hero-logo { width: 205px; max-height: 145px; margin: -10px auto 10px; }
+      .hero-brand-name { font-size: 30px; }
       .visual-kicker { margin-bottom: 24px; }
       .grid-3, .grid-2, .pilot-grid { grid-template-columns: 1fr; }
       .compare { overflow-x: auto; }
@@ -336,7 +357,11 @@
           <div class="scope-note"><span aria-hidden="true">●</span><span><strong>Current scope:</strong> Toronto locations using Toronto Police Service Open Data. Designed to support—not replace—professional judgment, CPTED assessments and site visits.</span></div>
         </div>
         <div class="hero-visual reveal visible" aria-label="Illustrative portfolio priority list">
-          <img class="hero-logo" src="locivra_logo.png" alt="Locivra">
+          <div class="hero-brand" aria-label="Locivra — location intelligence for smarter security decisions">
+            <div class="hero-brand-mark" aria-hidden="true"></div>
+            <div class="hero-brand-name">Locivra</div>
+            <div class="hero-brand-tagline">Location intelligence for smarter security decisions</div>
+          </div>
           <div class="visual-kicker">Illustrative portfolio view</div>
           <div class="priority-list">
             <div class="priority-row"><span class="priority-rank">1</span><div><div class="priority-name">Downtown location</div><div class="priority-context">Higher surrounding historical exposure</div></div><span class="priority-level">Review first</span></div>
@@ -429,15 +454,19 @@
           <a class="button" href="mailto:alexbabb37@gmail.com?subject=Locivra%20sample%20report">Request a sample report</a>
         </div>
         <div class="reveal">
-          <div class="report-frame">
-            <img id="report-main-image" src="portfolio_report_page_1.png" alt="Page 1 of a Locivra portfolio security prioritization report">
-            <button class="report-open" type="button">View full report</button>
-          </div>
-          <div class="report-thumbs" aria-label="Portfolio report pages">
-            <button class="report-thumb active" type="button" data-page="1" aria-label="Show report page 1"><img src="portfolio_report_page_1.png" alt=""></button>
-            <button class="report-thumb" type="button" data-page="2" aria-label="Show report page 2"><img src="portfolio_report_page_2.png" alt=""></button>
-            <button class="report-thumb" type="button" data-page="3" aria-label="Show report page 3"><img src="portfolio_report_page_3.png" alt=""></button>
-            <button class="report-thumb" type="button" data-page="4" aria-label="Show report page 4"><img src="portfolio_report_page_4.png" alt=""></button>
+          <div class="report-frame image-missing">
+            <div class="report-fallback" aria-label="Illustrative Locivra portfolio report layout">
+              <span class="report-fallback-label">Illustrative report layout</span>
+              <h3>Portfolio Security Prioritization Report</h3>
+              <p>Decision support for reviewing which submitted locations warrant attention first.</p>
+              <div class="fallback-summary"><strong>Executive summary</strong><p>A clear portfolio ranking, the evidence behind each position and the next validation question for the security team.</p></div>
+              <div class="fallback-bars" aria-hidden="true">
+                <div class="fallback-bar"><span>Location A</span><span style="--value: 92%"></span><strong>Review first</strong></div>
+                <div class="fallback-bar"><span>Location B</span><span style="--value: 72%"></span><strong>Review next</strong></div>
+                <div class="fallback-bar"><span>Location C</span><span style="--value: 48%"></span><strong>Monitor</strong></div>
+              </div>
+            </div>
+            <a class="report-open" href="mailto:alexbabb37@gmail.com?subject=Locivra%20sample%20report">Request full report</a>
           </div>
         </div>
       </div>
@@ -504,11 +533,6 @@
     </section>
   </main>
 
-  <dialog class="report-modal" aria-label="Locivra portfolio report preview">
-    <div class="modal-bar"><strong id="modal-title">Portfolio report · Page 1 of 4</strong><button class="modal-close" type="button" aria-label="Close report preview">×</button></div>
-    <div class="modal-image-wrap"><img id="modal-report-image" src="portfolio_report_page_1.png" alt="Page 1 of a Locivra portfolio security prioritization report"></div>
-  </dialog>
-
   <footer>
     <div class="container footer-inner">
       <div>Locivra™ · Location intelligence for security prioritization</div>
@@ -568,30 +592,6 @@
     window.addEventListener('scroll', updateScrollState, { passive: true });
     updateScrollState();
 
-    const reportMain = document.querySelector('#report-main-image');
-    const reportThumbs = [...document.querySelectorAll('.report-thumb')];
-    const reportModal = document.querySelector('.report-modal');
-    const modalImage = document.querySelector('#modal-report-image');
-    const modalTitle = document.querySelector('#modal-title');
-    let currentReportPage = 1;
-    const setReportPage = page => {
-      currentReportPage = page;
-      const source = `portfolio_report_page_${page}.png`;
-      const alt = `Page ${page} of a Locivra portfolio security prioritization report`;
-      reportMain.src = source;
-      reportMain.alt = alt;
-      modalImage.src = source;
-      modalImage.alt = alt;
-      modalTitle.textContent = `Portfolio report · Page ${page} of 4`;
-      reportThumbs.forEach(thumb => thumb.classList.toggle('active', Number(thumb.dataset.page) === page));
-    };
-    reportThumbs.forEach(thumb => thumb.addEventListener('click', () => setReportPage(Number(thumb.dataset.page))));
-    document.querySelector('.report-open').addEventListener('click', () => {
-      setReportPage(currentReportPage);
-      reportModal.showModal();
-    });
-    document.querySelector('.modal-close').addEventListener('click', () => reportModal.close());
-    reportModal.addEventListener('click', event => { if (event.target === reportModal) reportModal.close(); });
   </script>
 </body>
 </html>
