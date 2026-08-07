@@ -238,8 +238,10 @@
     .pilot-step p { margin: 0; color: #a9bfd0; font-size: 15px; }
     .pilot-scorecard { margin-top: 48px; }
     .pilot-scorecard > p { max-width: 760px; color: #b9cbd9; }
-    .metric-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 24px; }
+    .metric-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-top: 24px; }
     .metric-card { padding: 22px 20px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .13); border-radius: 14px; }
+    .metric-card { grid-column: span 2; }
+    .metric-card:nth-last-child(-n+2) { grid-column: span 3; }
     .metric-card strong { display: block; margin-bottom: 8px; color: var(--white); font-size: 16px; line-height: 1.3; }
     .metric-card span { display: block; color: #a9bfd0; font-size: 13px; line-height: 1.55; }
     .metric-number { margin-bottom: 14px; color: var(--cyan); font-size: 12px; font-weight: 850; letter-spacing: .1em; }
@@ -276,6 +278,7 @@
       .score-cell:last-child { grid-column: 1 / -1; }
       .pilot-grid { grid-template-columns: 1fr 1fr; }
       .metric-grid { grid-template-columns: 1fr 1fr; }
+      .metric-card, .metric-card:nth-last-child(-n+2) { grid-column: auto; }
     }
 
     @media (max-width: 760px) {
@@ -525,11 +528,11 @@
           <h3>Measure value instead of relying on impressions.</h3>
           <p>Each pilot closes with a short before-and-after review covering five questions. Locivra does not need to agree with every existing priority; useful disagreements should reveal missing data, different assumptions or a location that deserves discussion.</p>
           <div class="metric-grid">
-            <article class="metric-card"><div class="metric-number">01 / EFFICIENCY</div><strong>Was triage faster?</strong><span>Compare staff hours required to create the initial review sequence before and with Locivra.</span></article>
-            <article class="metric-card"><div class="metric-number">02 / RELEVANCE</div><strong>Did the ranking hold up?</strong><span>Record how many top-priority locations were supported, challenged or unresolved after internal validation.</span></article>
-            <article class="metric-card"><div class="metric-number">03 / DECISION IMPACT</div><strong>Did anything change?</strong><span>Track whether the output changed review order, surfaced an overlooked site or confirmed the current plan.</span></article>
-            <article class="metric-card"><div class="metric-number">04 / CLARITY</div><strong>Could leaders explain why?</strong><span>Ask reviewers whether they can understand the leading contributors and limitations without technical assistance.</span></article>
-            <article class="metric-card"><div class="metric-number">05 / ACTIONABILITY</div><strong>Was the next step clear?</strong><span>Count locations with an agreed validation question, site review or monitoring decision.</span></article>
+            <article class="metric-card"><div class="metric-number">01 / EFFICIENCY</div><strong>Was triage faster?</strong><span>Compare staff hours before and with Locivra.</span></article>
+            <article class="metric-card"><div class="metric-number">02 / RELEVANCE</div><strong>Did the ranking hold up?</strong><span>Record priorities supported, challenged or unresolved.</span></article>
+            <article class="metric-card"><div class="metric-number">03 / DECISION IMPACT</div><strong>Did anything change?</strong><span>Track changes to review order or overlooked locations.</span></article>
+            <article class="metric-card"><div class="metric-number">04 / CLARITY</div><strong>Could leaders explain why?</strong><span>Test whether reviewers understand the drivers and limitations.</span></article>
+            <article class="metric-card"><div class="metric-number">05 / ACTIONABILITY</div><strong>Was the next step clear?</strong><span>Count agreed validation, site-review and monitoring actions.</span></article>
           </div>
           <div class="value-formula" aria-label="Illustrative pilot value calculation">
             <div><strong>Hours returned</strong>Current triage time minus Locivra-assisted triage time</div>
@@ -540,7 +543,7 @@
           </div>
           <div class="pilot-target-note"><strong>Targets are set jointly at kickoff.</strong> The pilot report shows the baseline, result, supporting evidence and any unresolved limitations. No savings or risk-reduction claim is made without client data.</div>
         </div>
-        <div class="pilot-close"><p><strong>Current pilot offer:</strong> available at no cost in exchange for structured feedback and access to the information needed to validate the results. Setup can take less than one week once the locations and objective are confirmed.</p><a class="button" href="mailto:alexbabb37@gmail.com?subject=Locivra%20pilot%20discussion">Discuss a pilot</a></div>
+        <div class="pilot-close"><p><strong>Current pilot offer:</strong> a bounded validation engagement for 5–20 locations, including portfolio analysis, decision-ready reports and a measured pilot review. Setup can take less than one week once the locations and objective are confirmed.</p><a class="button" href="mailto:alexbabb37@gmail.com?subject=Locivra%20pilot%20discussion">Discuss a pilot</a></div>
       </div>
     </section>
 
