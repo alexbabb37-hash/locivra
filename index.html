@@ -5,7 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Locivra turns historical reported-crime exposure across Toronto locations into an explainable, defensible security review order.">
   <meta name="theme-color" content="#050c14">
+  <meta property="og:title" content="Locivra — Know which locations to review first">
+  <meta property="og:description" content="Explainable physical-security prioritization for multi-location teams in Toronto.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://locivra.com/">
+  <meta property="og:image" content="https://locivra.com/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Locivra — Know which locations to review first">
+  <meta name="twitter:description" content="Explainable physical-security prioritization for multi-location teams in Toronto.">
+  <meta name="twitter:image" content="https://locivra.com/og.jpg">
   <title>Locivra — Physical-Security Decision Intelligence</title>
+  <script>document.documentElement.classList.add("js");</script>
   <style>
     :root {
       --night: #050c14;
@@ -106,7 +116,6 @@
       border: 1px solid var(--cyan);
     }
     .wordmark-mark::after { inset: 10px; background: var(--cyan); }
-    .wordmark span:last-child span { color: var(--cyan); }
     .nav-links { display: flex; align-items: center; gap: 28px; }
     .nav-links a {
       color: #b9c8d2;
@@ -187,8 +196,25 @@
     .hero h1 { color: var(--white); }
     .hero h1 span { color: var(--cyan); }
     .hero .eyebrow { color: var(--cyan); }
-    .hero-copy > p { max-width: 720px; color: #b6c7d1; font-size: 20px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin: 34px 0 27px; }
+    .hero-copy > p { max-width: 720px; color: #b6c7d1; font-size: 18px; }
+    .hero .plain-pitch {
+      max-width: 690px;
+      margin-bottom: 20px;
+      padding-left: 18px;
+      color: var(--white);
+      border-left: 3px solid var(--lime);
+      font-size: clamp(20px, 2vw, 25px);
+      font-weight: 800;
+      line-height: 1.35;
+      letter-spacing: -.02em;
+    }
+    .hero .hero-detail { margin: 22px 0 0; color: #aebfca; font-size: 16px; line-height: 1.6; }
+    .hero-founder { margin: 20px 0 0; color: #b9cad3 !important; font-size: 14px !important; line-height: 1.5 !important; }
+    .hero-founder strong { color: var(--white); }
+    .hero-founder a,
+    .contact-fallback a { color: var(--cyan-soft); font-weight: 750; text-underline-offset: 3px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin: 28px 0 15px; }
+    .contact-fallback { margin: 0 !important; color: #89a0ad !important; font-size: 13px !important; }
     .scope-line {
       display: flex;
       flex-wrap: wrap;
@@ -273,7 +299,15 @@
     .console-metric:last-child { border-right: 0; }
     .console-metric strong { display: block; color: var(--cyan-soft); font: 750 12px/1.2 var(--mono); }
     .console-metric span { display: block; margin-top: 5px; color: #718b9a; font-size: 10px; line-height: 1.35; }
-    .illustrative { margin: 14px 0 0; color: #657e8c; font: 600 10px/1.4 var(--mono); text-align: right; text-transform: uppercase; }
+    .practitioner-line {
+      padding: 18px 30px;
+      color: #b9cad3;
+      border-top: 1px solid var(--line-dark);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: center;
+    }
+    .practitioner-line strong { color: var(--cyan-soft); }
 
     .proof-strip { color: var(--white); background: #07111c; border-block: 1px solid var(--line-dark); }
     .proof-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
@@ -450,6 +484,10 @@
     .result-list li span:last-child { color: var(--lime); font-family: var(--mono); text-align: right; }
     .pilot-scope { margin-top: 25px; color: #859ba8; font: 650 10px/1.6 var(--mono); text-transform: uppercase; }
     .pilot-boundary { margin: 22px 0 0; color: #607887; font-size: 12px; line-height: 1.55; }
+    .pilot-price { margin: 25px 0 6px; padding: 19px; background: rgba(53,221,209,.06); border: 1px solid rgba(53,221,209,.22); }
+    .pilot-price span { display: block; color: #92a9b6; font: 750 10px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .pilot-price strong { display: block; margin: 8px 0 5px; color: var(--white); font-size: 27px; letter-spacing: -.035em; }
+    .pilot-price small { color: #aebfca; font-size: 12px; line-height: 1.4; }
 
     /* Trust and footer */
     .trust { color: var(--white); background: #07111c; border-top: 1px solid var(--line-dark); }
@@ -461,6 +499,32 @@
     .trust-item strong { display: block; color: var(--cyan-soft); font: 750 11px/1.35 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
     .trust-item span { display: block; margin-top: 10px; color: #9eb0bb; font-size: 13px; line-height: 1.5; }
     .founder-note { margin-top: 27px; padding-top: 24px; color: #8399a6; border-top: 1px solid var(--line-dark); font-size: 13px; }
+    .founder-profile { margin: 24px 0 0; padding: 22px; background: #0a1724; border-left: 3px solid var(--cyan); }
+    .founder-profile strong { display: block; color: var(--white); font-size: 16px; }
+    .founder-profile span { display: block; margin-top: 7px; color: #9fb2bd; font-size: 13px; line-height: 1.5; }
+    .founder-profile a { color: var(--cyan-soft); font-weight: 750; text-underline-offset: 3px; }
+
+    .faq { background: var(--paper); }
+    .faq-head { display: grid; grid-template-columns: .8fr 1.2fr; align-items: end; gap: 70px; margin-bottom: 42px; }
+    .faq-head p { margin-bottom: 3px; }
+    .faq-list { border-top: 1px solid var(--line); }
+    .faq-list details { border-bottom: 1px solid var(--line); }
+    .faq-list summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+      padding: 24px 0;
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: 780;
+      list-style: none;
+    }
+    .faq-list summary::-webkit-details-marker { display: none; }
+    .faq-list summary::after { content: "+"; color: #147c78; font: 800 24px/1 var(--mono); }
+    .faq-list details[open] summary::after { content: "−"; }
+    .faq-list details p { max-width: 850px; margin: -5px 0 24px; font-size: 15px; }
 
     .final-cta {
       color: var(--night);
@@ -478,6 +542,9 @@
     .final-cta h2 { max-width: 700px; margin-bottom: 0; color: var(--night); }
     .final-cta .button { flex: 0 0 auto; color: var(--white) !important; background: var(--night); border-color: var(--night); }
     .final-cta .button:hover { color: var(--night) !important; background: var(--white); border-color: var(--white); box-shadow: 0 12px 30px rgba(5,12,20,.15); }
+    .cta-actions { flex: 0 0 auto; text-align: center; }
+    .cta-actions .contact-fallback { margin-top: 11px !important; color: #155d59 !important; }
+    .cta-actions .contact-fallback a { color: #073b38; }
 
     footer { color: #8195a2; background: var(--night); border-top: 1px solid var(--line-dark); }
     .footer-inner {
@@ -491,8 +558,9 @@
     footer p { margin: 0; color: #8195a2; font-size: 12px; line-height: 1.5; }
     footer a { color: #bed0d9; }
 
-    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s cubic-bezier(.2,.8,.2,1), transform .65s cubic-bezier(.2,.8,.2,1); }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal { opacity: 1; transform: none; }
+    .js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s cubic-bezier(.2,.8,.2,1), transform .65s cubic-bezier(.2,.8,.2,1); }
+    .js .reveal.visible { opacity: 1; transform: translateY(0); }
     @keyframes scan { from { top: -24%; } to { top: 110%; } }
 
     @media (max-width: 980px) {
@@ -500,7 +568,8 @@
       .decision-head,
       .evidence-layout,
       .pilot-head,
-      .trust-layout { grid-template-columns: 1fr; gap: 42px; }
+      .trust-layout,
+      .faq-head { grid-template-columns: 1fr; gap: 42px; }
       .hero-inner { padding-block: 72px; }
       .signal-console { max-width: 700px; }
       .answer-compare { grid-template-columns: 1fr; }
@@ -510,24 +579,23 @@
     @media (max-width: 760px) {
       .container { width: min(calc(100% - 32px), var(--max)); }
       .section { padding: 72px 0; }
-      .menu-button { display: block; }
-      .nav-links {
-        position: fixed;
-        inset: 72px 0 auto;
-        display: none;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-        padding: 18px 16px 24px;
-        background: rgba(5,12,20,.98);
-        border-bottom: 1px solid var(--line-dark);
+      .nav-links { display: flex; margin-left: auto; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .js .menu-button { display: block; }
+      .js .nav-links {
+        margin-left: 0;
       }
-      .nav-links.open { display: flex; }
-      .nav-links a { padding: 15px; border-bottom: 1px solid var(--line-dark); }
-      .nav-links .nav-cta { margin-top: 14px; border-bottom: 0; }
+      .nav-links {
+        gap: 0;
+      }
+      .js .nav-links { position: fixed; inset: 72px 0 auto; display: none; flex-direction: column; align-items: stretch; padding: 18px 16px 24px; background: rgba(5,12,20,.98); border-bottom: 1px solid var(--line-dark); }
+      .js .nav-links.open { display: flex; }
+      .js .nav-links a { display: block; padding: 15px; border-bottom: 1px solid var(--line-dark); }
+      .js .nav-links .nav-cta { margin-top: 14px; border-bottom: 0; }
       .hero-inner { min-height: auto; padding-block: 64px 70px; }
       h1 { font-size: clamp(43px, 13vw, 64px); }
-      .hero-copy > p { font-size: 18px; }
+      .hero-copy > p { font-size: 16px; }
+      .hero .plain-pitch { font-size: 20px; }
       .signal-console { min-height: 0; }
       .queue-row { grid-template-columns: 28px 1fr; }
       .queue-action { grid-column: 2; text-align: left; }
@@ -557,7 +625,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-      .reveal { opacity: 1; transform: none; }
+      .js .reveal { opacity: 1; transform: none; }
     }
   </style>
 </head>
@@ -566,7 +634,7 @@
     <div class="container nav-inner">
       <a class="wordmark" href="#top" aria-label="Locivra home">
         <span class="wordmark-mark" aria-hidden="true"></span>
-        <span>Locivra<span>™</span></span>
+        <span>Locivra</span>
       </a>
       <button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false">
         <span></span><span></span><span></span>
@@ -575,7 +643,8 @@
         <a href="#product">Product</a>
         <a href="#evidence">Evidence</a>
         <a href="#pilot">Pilot</a>
-        <a class="nav-cta" href="mailto:alexbabb37@gmail.com?subject=Locivra%20portfolio%20pilot">Discuss a pilot</a>
+        <a href="#faq">FAQ</a>
+        <!--email_off--><a class="nav-cta" href="mailto:alexbabb37@gmail.com?subject=Locivra%20portfolio%20pilot">Start a pilot</a><!--/email_off-->
       </div>
     </div>
   </nav>
@@ -585,17 +654,20 @@
       <div class="container hero-inner">
         <div class="hero-copy reveal">
           <p class="eyebrow">Physical-security decision intelligence · Toronto</p>
-          <h1>Your team does not need another map. It needs a <span>defensible next move.</span></h1>
-          <p>Locivra applies one documented method across 5–20 locations, ranks where deeper security review should start, and shows the evidence and uncertainty behind every position.</p>
-          <div class="hero-actions">
-            <a class="button" href="mailto:alexbabb37@gmail.com?subject=Locivra%20portfolio%20pilot">Discuss a pilot</a>
-            <a class="button button-ghost" href="#product">See the decision workflow</a>
-          </div>
+          <h1>Know which locations need <span>security attention first.</span></h1>
+          <p class="plain-pitch">Locivra tells you where to inspect first—and shows why the data says so.</p>
           <ul class="scope-line" aria-label="Product boundaries">
             <li>Historical reported crime</li>
             <li>Decision support</li>
             <li>Not crime prediction</li>
           </ul>
+          <p class="hero-detail">Locivra applies one documented method across 5–20 locations, ranks where deeper security review should start, and shows the evidence and uncertainty behind every position.</p>
+          <p class="hero-founder"><strong>Built by Alex Babb</strong>, a final-year Criminal Justice and Public Policy student at the University of Guelph. <a href="https://ca.linkedin.com/in/alexbabb-uofg" target="_blank" rel="noopener noreferrer">View Alex’s profile</a>.</p>
+          <div class="hero-actions">
+            <!--email_off--><a class="button" href="mailto:alexbabb37@gmail.com?subject=Locivra%20portfolio%20pilot">Start a pilot</a><!--/email_off-->
+            <a class="button button-ghost" href="#product">See the decision workflow</a>
+          </div>
+          <p class="contact-fallback">Prefer not to email? <a href="https://ca.linkedin.com/in/alexbabb-uofg" target="_blank" rel="noopener noreferrer">Message Alex on LinkedIn</a>.</p>
         </div>
 
         <div class="signal-console reveal" aria-label="Illustrative Locivra portfolio review queue">
@@ -637,7 +709,6 @@
               <div class="console-metric"><strong>SENSITIVITY</strong><span>Radius and weighting tested</span></div>
               <div class="console-metric"><strong>NEXT ACTION</strong><span>Validation question assigned</span></div>
             </div>
-            <p class="illustrative">Demo values · no real client or location data</p>
           </div>
         </div>
       </div>
@@ -649,6 +720,7 @@
         <div class="proof-item"><strong>One review order</strong><span>Limited security attention is focused where the evidence is strongest.</span></div>
         <div class="proof-item"><strong>One decision record</strong><span>Drivers, limits, validation questions and next actions stay attached.</span></div>
       </div>
+      <div class="container practitioner-line"><strong>Practitioner-shaped:</strong> the method has been refined through feedback from people working in CPTED, public safety and retail loss prevention.</div>
     </section>
 
     <section class="section decision" id="product">
@@ -724,7 +796,7 @@
         <article class="brief reveal" aria-label="Illustrative Locivra decision brief">
           <div class="brief-top">
             <span>LOCIVRA / LOCATION EVIDENCE RECORD</span>
-            <span class="brief-demo">Illustrative demo</span>
+            <span class="brief-demo">Sample record</span>
           </div>
           <div class="brief-body">
             <div class="brief-location">Review order 01 of 10 · Queen–Spadina site</div>
@@ -796,10 +868,15 @@
                 <li><span>Priority decisions</span><span>Supported / challenged</span></li>
                 <li><span>Portfolio blind spots</span><span>Sites surfaced</span></li>
               </ul>
+              <div class="pilot-price">
+                <span>Typical pilot</span>
+                <strong>$2,500 CAD</strong>
+                <small>Up to 10 Toronto locations. Larger portfolios are scoped separately.</small>
+              </div>
             </div>
             <div>
-              <a class="button" href="mailto:alexbabb37@gmail.com?subject=Locivra%20portfolio%20pilot">Discuss the fit</a>
-              <p class="pilot-scope">5–20 Toronto locations · 4–6 weeks · scope agreed before analysis</p>
+              <!--email_off--><a class="button" href="mailto:alexbabb37@gmail.com?subject=Locivra%20portfolio%20pilot">Start a pilot</a><!--/email_off-->
+              <p class="pilot-scope">Up to 10 locations · 4–6 weeks · about 2 hours of client-team time</p>
             </div>
           </aside>
         </div>
@@ -810,10 +887,11 @@
     <section class="section trust">
       <div class="container trust-layout">
         <div class="reveal">
-          <p class="eyebrow">Responsible by design</p>
-          <h2>Built to support judgement—not replace it.</h2>
-          <p>Locivra is a validation-stage, founder-led product. The method, assumptions, scope and limitations are made visible so the client can decide where it fits and where it does not.</p>
-          <p class="founder-note">For multi-location physical-security, loss-prevention, property operations and risk teams working in Toronto.</p>
+          <p class="eyebrow">Founder and method</p>
+          <h2>Built in Toronto for decisions Toronto teams actually face.</h2>
+          <p>Locivra began with a practical question: when one team is responsible for many locations, how can it decide where limited security attention should go first?</p>
+          <div class="founder-profile"><strong>Alex Babb · Founder</strong><span>Final-year Criminal Justice and Public Policy student at the University of Guelph. Building Locivra around transparent Toronto Police Service Open Data and practitioner feedback. <a href="https://ca.linkedin.com/in/alexbabb-uofg" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a>.</span></div>
+          <p class="founder-note">Locivra is validation-stage. Its method, assumptions, scope and limitations are made visible so clients can challenge the output before acting.</p>
         </div>
         <div class="trust-grid reveal">
           <div class="trust-item"><strong>Data provenance</strong><span>Public source, coverage period and analysis settings are documented in the output.</span></div>
@@ -824,22 +902,55 @@
       </div>
     </section>
 
+    <section class="section faq" id="faq">
+      <div class="container">
+        <div class="faq-head reveal">
+          <div>
+            <p class="eyebrow">Buyer questions</p>
+            <h2>What security and risk teams usually ask first.</h2>
+          </div>
+          <p>Clear boundaries make the product easier to evaluate. These answers are intentionally direct.</p>
+        </div>
+        <div class="faq-list reveal">
+          <details>
+            <summary>What data does Locivra use?</summary>
+            <p>The current Toronto analysis uses Toronto Police Service Open Data for Assault, Robbery, Break and Enter, Auto Theft and Theft Over $5,000. Every report states the data source, coverage dates, analysis radius and configured scoring profile.</p>
+          </details>
+          <details>
+            <summary>How current is the information?</summary>
+            <p>Locivra is historical decision support, not live incident monitoring. Each report shows its exact coverage end date so a reviewer can see how current the underlying file is before relying on the result.</p>
+          </details>
+          <details>
+            <summary>What happens to client data?</summary>
+            <p>A location list and a defined decision are enough to begin. Internal incident or loss records are optional validation inputs. Data-handling, access and retention requirements are agreed before any internal records are exchanged; Locivra does not currently claim a formal enterprise security certification.</p>
+          </details>
+          <details>
+            <summary>Is the result auditable or a safety certification?</summary>
+            <p>The output records sources, dates, settings, missing-data warnings, sensitivity checks and limitations so the analysis can be reviewed. It is not an insurance assessment, crime prediction or certification that a site is safe or unsafe.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <section class="final-cta">
       <div class="container cta-inner">
         <div>
           <p class="eyebrow">Start with one portfolio decision</p>
           <h2>Which locations should your team review first—and can you explain why?</h2>
         </div>
-        <a class="button" href="mailto:alexbabb37@gmail.com?subject=Locivra%20portfolio%20pilot">Talk with Alex</a>
+        <div class="cta-actions">
+          <!--email_off--><a class="button" href="mailto:alexbabb37@gmail.com?subject=Locivra%20portfolio%20pilot">Start a pilot</a><!--/email_off-->
+          <p class="contact-fallback">Or <a href="https://ca.linkedin.com/in/alexbabb-uofg" target="_blank" rel="noopener noreferrer">message Alex on LinkedIn</a></p>
+        </div>
       </div>
     </section>
   </main>
 
   <footer>
     <div class="container footer-inner">
-      <p><strong>Locivra™</strong><br>Location intelligence for physical-security prioritization.</p>
-      <p>Historical reported-crime decision support · Toronto pilot coverage · <a href="mailto:alexbabb37@gmail.com">alexbabb37@gmail.com</a></p>
-      <p>© <span id="year"></span> Locivra</p>
+      <p><strong>Locivra</strong><br>Founded by Alex Babb · Toronto, Ontario</p>
+      <p>Historical reported-crime decision support · <!--email_off--><a href="mailto:alexbabb37@gmail.com">alexbabb37@gmail.com</a><!--/email_off--> · <a href="https://ca.linkedin.com/in/alexbabb-uofg" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+      <p>© 2026 Locivra</p>
     </div>
   </footer>
 
@@ -879,7 +990,6 @@
       reveals.forEach((element) => observer.observe(element));
     }
 
-    document.getElementById("year").textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
