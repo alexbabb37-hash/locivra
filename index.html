@@ -1,995 +1,177 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-CA">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Locivra turns historical reported-crime exposure across Toronto locations into an explainable, defensible security review order.">
-  <meta name="theme-color" content="#050c14">
-  <meta property="og:title" content="Locivra — Know which locations to review first">
-  <meta property="og:description" content="Explainable physical-security prioritization for multi-location teams in Toronto.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://locivra.com/">
-  <meta property="og:image" content="https://locivra.com/og.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Locivra — Know which locations to review first">
-  <meta name="twitter:description" content="Explainable physical-security prioritization for multi-location teams in Toronto.">
-  <meta name="twitter:image" content="https://locivra.com/og.jpg">
-  <title>Locivra — Physical-Security Decision Intelligence</title>
-  <script>document.documentElement.classList.add("js");</script>
-  <style>
-    :root {
-      --night: #050c14;
-      --night-2: #081522;
-      --panel: #0c1b2a;
-      --panel-2: #102437;
-      --ink: #0a1b2c;
-      --paper: #f4f7f8;
-      --white: #ffffff;
-      --muted: #657789;
-      --muted-dark: #9db0bf;
-      --line: #d8e2e7;
-      --line-dark: rgba(173, 211, 224, .16);
-      --cyan: #35ddd1;
-      --cyan-soft: #a5f6ef;
-      --lime: #aaf06f;
-      --amber: #ffbd59;
-      --red: #ff6b6b;
-      --max: 1160px;
-      --radius: 14px;
-      --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-      --sans: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Locivra | Inventory loss reviews for multi-store retailers</title>
+<meta name="description" content="See which stores have the largest inventory loss gaps after adjusting for sales. Try the calculator, view a sample report or request a guided Locivra pilot.">
+<link rel="canonical" href="https://locivra.com/">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f8f8ef">
+<meta property="og:type" content="website"><meta property="og:url" content="https://locivra.com/">
+<meta property="og:title" content="Locivra | Which stores need a closer look?">
+<meta property="og:description" content="Compare inventory loss across stores, adjust for sales growth and plan the next review.">
+<meta property="og:image" content="https://locivra.com/retail.jpg">
+<meta property="og:image:alt" content="Locivra retail inventory review with a fictional two-store example">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://locivra.com/retail.jpg">
+<style>
+:root{--pine:#103e35;--muted:#47635b;--pale:#f8f8f1;--mint:#b9f2b9;--leaf:#087355;--line:#d8e1d8;--mono:ui-monospace,"SFMono-Regular",Menlo,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;color:var(--pine);background:var(--pale);font:16px/1.54 -apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure{margin:0}h1,h2{font-weight:590;letter-spacing:-.047em;line-height:1.04;text-wrap:balance}h1{font-size:clamp(53px,5.65vw,80px)}h2{font-size:clamp(39px,4.25vw,62px)}h3{font-size:22px;letter-spacing:-.035em;line-height:1.25}em{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.057em;color:var(--leaf)}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}button,input{font:inherit;color:inherit}button{cursor:pointer}button,a{touch-action:manipulation}button{background:none;padding:0;border:0}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #cc763b;outline-offset:4px}
+.wrap{width:min(1210px,89%);margin:auto}.flex,nav,.brand,.btn,.row,.actions,.eyebrow,.copy{display:flex;align-items:center;gap:12px}nav,.row{justify-content:space-between}.brand,.btn,nav a{text-decoration:none}.brand{font-weight:670;font-size:28px;letter-spacing:-1.35px;gap:9px}svg{display:block;flex-shrink:0}.brand svg{height:32px;width:32px}nav{min-height:86px;border-bottom:1px solid var(--line)}.links{gap:34px;font-size:14px;font-weight:500}.links a:hover,.text:hover,.copy:hover{color:var(--leaf);text-decoration:underline}.btn,.text{font-weight:580;font-size:15px;justify-content:center}.btn{background:var(--pine);color:white;border-radius:10px;padding:15px 22px;gap:16px;transition:background .18s,transform .18s}.btn:hover{background:#0d5845;transform:translateY(-2px)}.btn.small{font-size:14px;padding:11px 17px}.arrow{width:19px;height:19px}.hero{display:grid;grid-template-columns:1.04fr 1fr;gap:1%;align-items:center;padding:54px 0 65px;min-height:605px}.eyebrow,.label{font:600 12px/1.4 var(--mono);letter-spacing:.115em;text-transform:uppercase;color:var(--leaf)}.eyebrow{margin-bottom:23px;gap:10px}.eyebrow:before{content:"";width:25px;height:2px;background:currentColor}
+.lede{max-width:490px;margin:24px 0 28px;color:var(--muted);font-size:clamp(18px,1.48vw,21px);line-height:1.5;letter-spacing:-.017em}.actions{gap:18px;flex-wrap:wrap}.play{width:29px;height:29px;border:1px solid #7d998d;border-radius:50%;display:grid;place-items:center}.play:after{content:"";margin-left:2px;border-left:8px solid var(--pine);border-top:5px solid transparent;border-bottom:5px solid transparent}.text{display:inline-flex;gap:9px;align-items:center;text-underline-offset:5px}.text:hover .play{background:#d7eedb}.fine{color:var(--muted);font-size:13px;line-height:1.55}.sub{margin-top:19px}.art{position:relative;min-width:0;padding-bottom:11px}.shop{width:110%;margin-left:-5%;height:auto}.ticket{position:absolute;left:9%;bottom:1.5%;width:84%;background:#fff;border:1px solid #cbded2;border-radius:17px;padding:19px 24px;box-shadow:0 20px 45px -18px #20463435,0 2px 4px #27493908}.ticket .row{margin-bottom:11px}.ticket b{font-size:16px;letter-spacing:-.02em}.ticket .label{font-size:10px;letter-spacing:.08em;color:var(--muted)}.rank{display:grid;grid-template-columns:26px minmax(96px,1fr) 1.35fr 86px;gap:6px;align-items:center;border-top:1px solid #e6eae6;font-size:14px;padding:10px 0 5px;font-weight:530}.rank span{font:12px var(--mono);color:var(--muted)}.rank strong{font-size:15px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;text-align:right}.track{background:#eaf0ea;height:8px;border-radius:6px;display:block}.track i{background:#1b8669;display:block;height:100%;border-radius:6px}.band{padding:28px 0 30px;background:var(--pine);color:white}.band .wrap{display:grid;grid-template-columns:repeat(3,1fr)}.band .flex{gap:15px;padding:0 5%;justify-content:center}.band .flex+.flex{border-left:1px solid #407064}.band b{font-size:16px;display:block;letter-spacing:-.015em}.band small{font-size:13px;color:#c3d9cf}.band svg{width:32px;height:32px;stroke:var(--mint);stroke-width:1.55;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.section{padding:92px 0}.white{background:#fff}.section .lede{font-size:18px}.cols{display:grid;grid-template-columns:1fr 1.12fr;gap:8%;align-items:center}.calculator{border:1px solid #ccdcd2;background:#fff;border-radius:20px;padding:29px;box-shadow:0 12px 35px -11px #153b301a;font-variant-numeric:tabular-nums}.calc-head{flex-wrap:wrap;margin-bottom:22px}.reset{color:var(--leaf);font-size:14px;text-decoration:underline;text-underline-offset:3px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.fields label{color:var(--muted);font-size:13px;font-weight:540}.input{display:flex;align-items:center;border-radius:8px;padding:0 12px;border:1px solid #bccfc2;margin-top:6px;font-size:17px;gap:6px}.input:focus-within{border-color:var(--leaf);box-shadow:0 0 0 2px #bfedca}.result{overflow-wrap:anywhere}.input input{font-size:17px;font-weight:500;color:var(--pine);border:none;background:none;width:100%;outline:none;padding:11px 0;min-width:0}.input:has([aria-invalid=true]){border-color:#c35c30}
+.result{border-radius:12px;background:#e8f3e8;padding:19px;margin:22px 0 13px;display:block}.result .row{flex-wrap:wrap;gap:5px}.result b{font-size:30px;line-height:1.2;letter-spacing:-.04em}.result p{font-size:14px;margin-top:9px;color:#33574b}.result.bad{background:#fff2e3;color:#7e3c1b}.example{border-left:2px solid #96c9a4;padding-left:18px;font-size:16px;color:var(--muted);margin-top:20px}.example b{color:var(--pine)}.sample{padding:34px 0 0}.sample .text{font-size:16px;color:var(--leaf)}.sample .fine{margin-top:5px}
+.pilot{background:#e4efe3}.pilot .cols{grid-template-columns:1fr 1fr;gap:10%}.steps{list-style:none;padding:0;margin:0}.steps li{display:flex;gap:20px;align-items:flex-start;border-top:1px solid #bfcebf;padding:24px 0}.steps li:last-child{border-bottom:1px solid #bfcebf}.steps span{font:14px var(--mono);margin-top:5px;color:#327561}.steps p{color:var(--muted);margin-top:7px}.price{display:flex;align-items:baseline;gap:10px;margin-top:25px}.price strong{font-size:45px;letter-spacing:-.06em}.price span{font-size:16px;color:var(--muted)}.pilot .actions{margin:20px 0}.pilot .fine{font-size:14px}.faq .cols{align-items:start;grid-template-columns:.74fr 1.26fr}.faq h2{font-size:clamp(37px,3.7vw,54px)}details{border-top:1px solid #cfd9d0}details:last-child{border-bottom:1px solid #cfd9d0}summary{cursor:pointer;font-size:18px;font-weight:570;letter-spacing:-.019em;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0}summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:24px;font-weight:400;color:var(--leaf)}details[open] summary:after{content:"−"}details p{color:var(--muted);padding-bottom:23px;max-width:96%}.contact{padding:62px 0;background:var(--pine);color:white}.contact h2{font-size:clamp(34px,3.7vw,48px);margin-bottom:15px}.contact .row{flex-wrap:wrap;gap:25px}.contact p{color:#d0e4d5}.contact .btn{background:var(--mint);color:var(--pine)}.copy{font-size:13px;color:#c7e0ce;text-decoration:underline;text-underline-offset:4px}.copy:hover{color:white}.contact .actions{margin-top:12px}.end{margin-top:52px;border-top:1px solid #467366;padding-top:25px;color:#d1e7d7;font-size:14px}.end .brand{font-size:22px;color:white}.end .brand svg{width:24px;height:24px;color:var(--mint)}dialog{border:0;border-radius:18px;color:var(--pine);padding:13px;background:#fff;width:min(960px,95vw);max-height:96dvh;box-shadow:0 20px 65px #0b362957}dialog::backdrop{background:#092e26bb}dialog img{display:block;width:100%;border-radius:10px;max-height:71vh;object-fit:contain;background:var(--pine)}dialog .row{padding:2px 4px 12px;gap:6px}dialog .bottom{padding:12px 4px 1px;flex-wrap:wrap}dialog form button{display:block;border-radius:100%;width:32px;height:32px;background:#ecf3eb;font-size:21px}dialog button:hover{text-decoration:underline}
+@media(min-width:1750px){.wrap{width:1210px}}
+@media(max-width:1130px){.hero{min-height:560px;padding:54px 0 62px}.links{gap:20px}.ticket{width:94%;left:3%;padding:15px 18px}.rank{padding:8px 0 4px}.ticket .row{margin-bottom:8px}.band .flex{padding:0 3%}.cols,.pilot .cols{gap:5%}.band b{font-size:15px}.band small{font-size:12px}.actions{gap:15px}.btn{padding:14px 18px;gap:10px}.section{padding:78px 0}}
+@media(max-width:930px){.wrap{width:91%}.links{gap:18px}.links a:nth-child(2){display:none}.hero{grid-template-columns:1fr 1fr;min-height:515px;gap:2%}h1{font-size:5.9vw}.ticket{bottom:-3%;width:100%;left:0}.band .flex{gap:10px}.band svg{width:26px;height:26px}.calculator{padding:21px}.input{padding:0 8px}.fields{gap:10px}.btn,.text{font-size:14px}.section{padding:64px 0}.hero .actions{gap:12px}.hero .btn{padding:13px}.band small{display:none}.rank{grid-template-columns:24px minmax(90px,1fr) 1fr 72px}.ticket .label{font-size:9px}}
+@media(max-width:760px){.wrap{width:min(89%,550px)}.links{display:none}nav{min-height:72px}.brand{font-size:25px}.brand svg{width:28px;height:28px}.btn.small{font-size:13px;padding:9px 13px}.hero,.cols,.pilot .cols,.faq .cols{display:flex;flex-direction:column;align-items:stretch;gap:34px}.hero{padding:47px 0 45px;gap:16px}h1{font-size:clamp(45px,10.5vw,66px);letter-spacing:-.06em}.eyebrow{font-size:11px;margin-bottom:16px}.lede,.section .lede{font-size:17px;margin:17px 0 22px}.hero .btn{padding:14px 17px}.hero .actions{gap:16px}.sub{margin-top:12px}.art{width:min(100%,460px);margin:auto}.shop{width:100%;margin:0}.ticket{width:95%;left:2.5%;bottom:0}.band{padding:23px 0}.band .wrap{display:flex;flex-direction:column;gap:14px}.band .flex{justify-content:flex-start;padding:0;gap:15px}.band .flex+.flex{border:none}.band small{display:inline;margin-left:7px}.band b{display:inline;font-size:14px}.band svg{width:23px;height:23px}.section{padding:52px 0}.sample{padding-top:21px}.calculator{padding:18px}.fields label{font-size:12px}.fields input{font-size:16px}.input{font-size:15px}.calc-head{margin-bottom:15px}.result{padding:14px;margin-top:16px}.result b{font-size:26px}.result .row{gap:5px}.result .row span{font-size:14px}.price strong{font-size:39px}h3{font-size:20px}.contact{padding:43px 0}.end{margin-top:38px}.contact .end{gap:12px}.contact .row.end .flex{flex-wrap:wrap}.steps li{gap:14px}.sample .text{font-size:15px}.faq .cols{gap:22px}summary{font-size:17px}.contact .copy{font-size:14px}}
+@media(max-width:450px){.ticket{padding:12px 14px;width:100%;left:0}.ticket b{font-size:14px}.ticket .row{margin-bottom:6px}.rank{font-size:13px;grid-template-columns:21px 85px 1fr 68px;padding:7px 0 3px}.rank strong{font-size:13px}.band small{display:none}.hero .actions{gap:14px}.hero .btn{padding:13px 15px}.text,.hero .btn{font-size:14px}.hero .text{gap:7px}.hero .shop{margin-bottom:18px}.art{padding-bottom:20px}.calculator{padding:15px}.ticket .label{font-size:9px}.contact .actions{gap:12px}}
+@media(max-width:370px){.hero .actions{gap:12px}.hero .btn,.hero .text{font-size:13px}.hero .btn{padding:12px}.btn.small{gap:6px;padding:8px}.ticket .label{font-size:8px}.hero .shop{margin-bottom:30px}.calculator .row{flex-wrap:wrap}.fields{grid-template-columns:1fr}.contact .actions{flex-wrap:wrap}.art{padding-bottom:22px}h1{font-size:40px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head><body id="top">
+<header><nav class="wrap" aria-label="Main navigation"><a class="brand" href="#top" aria-label="Locivra home"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M2 1h8v20l-8 8zM13 7h8v7L13 22zM5 31l8-8h17v8zM18 21l12-12v12z"/></svg>Locivra</a>
+<div class="flex links"><a href="#product">Calculator</a><a href="sample.pdf" target="_blank" rel="noopener">Sample report</a><a href="#pilot">Pricing</a><a href="#faq">FAQ</a></div>
+<a class="btn small" href="#contact">Request a demo <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></nav></header>
+<main>
+<section class="hero wrap">
+<div><p class="eyebrow">Retail inventory loss</p>
+<h1>Which stores need<br><em>a closer look?</em></h1>
+<p class="lede">See where inventory losses grew faster than sales. Locivra ranks the dollar gaps so your team can decide which stores to review first.</p>
+<div class="actions"><a href="#product" class="btn">Try the calculator <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="text" href="demo.gif" id="watch"><span class="play"></span>Watch demo · 37s</a></div>
+<p class="fine sub">No sign-up. Your numbers stay in your browser.</p></div>
+<figure class="art"><svg class="shop" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 525" fill="none" aria-hidden="true">
+<defs>
+ <pattern id="grid" patternUnits="userSpaceOnUse" width="84" height="42"><path d="M0 0 84 42M84 0 0 42" stroke="#aecab9" stroke-width=".85"/></pattern>
+ <radialGradient id="fog"><stop offset=".35" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+ <mask id="gridmask"><ellipse cx="315" cy="244" rx="332" ry="278" fill="url(#fog)"/></mask>
+ <linearGradient id="glass" x2=".35" y2="1"><stop stop-color="#31766b"/><stop offset="1" stop-color="#16473d"/></linearGradient>
+ <g id="tree" stroke="#1c5648" stroke-width="1.6" stroke-linejoin="round"><ellipse cx="0" cy="-3" rx="32" ry="14" fill="#aec5ac" stroke="none"/><path d="M-4 -55H4V-4Q0 -1 -4 -4Z" fill="#fdf5cf"/><path d="M-30 -51C-38 -77 -16 -128 0 -128S37 -80 30 -52C23 -21 -22 -20 -30 -51Z" fill="#bde5b8"/><path d="M2 -127C26 -100 13 -43 -13 -32C46 -22 40 -100 2 -127Z" fill="#77b596" stroke="none"/><path d="M0 -28V-94M0 -75L11 -87M0 -51L-16 -71M0 -47L15 -65"/></g>
+ <g id="pane" stroke="#133e35" stroke-width="1.6">
+ <rect width="60" height="95" fill="url(#glass)"/><path fill="#539989" d="M2 76L42 1H58L10 94H2Z" stroke="none" opacity=".5"/>
+ <path d="M2 42H58M2 73H58" stroke="#89ba98" stroke-width="3"/><g fill="#f3d8a5"><path d="M8 41V25H24V41ZM24 41V29H38V41Z"/><path fill="#addbaf" d="M39 41V17H53V41ZM7 72V49H30V72Z"/><path d="M33 72V55H52V72Z"/></g>
+ <path d="M2 4H56V92" stroke="#9cbda6" fill="none"/></g>
+ <g id="stripe" stroke="#14493c" stroke-width="1.4"><path d="M0 0H24L41 37H17Z" fill="currentColor"/><path d="M17 37h24v7c0 13-24 13-24 0Z" fill="currentColor"/></g>
+ <g id="box" stroke="#184c40" stroke-width="1.5" stroke-linejoin="round"><path d="M0 0L29 -14.5L58 0L29 14.5Z" fill="#fff0bf"/><path d="M0 0L29 14.5V46L0 31.5Z" fill="#e6b26e"/><path d="M29 14.5L58 0V31.5L29 46Z" fill="#f9d598"/><path d="M11 -5.5L40 9v12l7 -3.5v-12L18 -9Z" fill="#fff5cf"/><path d="M6 16l11 5.5m-11 -1l11 5.5"/></g>
+</defs>
+<rect width="640" height="525" fill="url(#grid)" mask="url(#gridmask)"/>
+<g stroke="#194d40" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M40 269 315 132 602 275 324 415Z" fill="#a8c8b6" opacity=".35" stroke="none"/>
+ <path d="M52 251 305 124 576 259V270L324 396 52 260Z" fill="#bfdbc7"/>
+ <path d="M52 251 305 124 576 259 324 385Z" fill="#e4efdc"/>
+ <path d="M324 385V396M67 245L326 374L563 253" stroke="#8daf9e" stroke-width="1"/>
+ <use href="#tree" transform="translate(482 209) scale(.73)"/>
+ <path d="M120 220L341 331 509 247 282 135Z" fill="#b7cdb8" stroke="none"/>
+ <path d="M142 116L321 205V323L142 234Z" fill="#82b8a1"/>
+ <path d="M321 205L468 132V250L321 323Z" fill="#fbf5da"/>
+ <g transform="matrix(1 .5 0 1 142 116)"><path d="M0 107H179M0 111H179" stroke="#407866"/><rect x="17" y="29" width="61" height="78" fill="#397d6f"/><path d="M20 35H75M20 41H75M20 47H75M20 53H75M20 59H75M20 65H75M20 71H75M20 77H75M20 83H75M20 89H75M20 95H75M20 101H75" stroke="#8abb9f" stroke-width="2"/>
+ <rect x="96" y="31" width="64" height="43" rx="5" fill="#1c594a"/><path d="M110 60l12 -15 9 8 15 -14" stroke="#b7e9af" stroke-width="3"/><path d="M137 39h9v9" stroke="#b7e9af" stroke-width="3"/>
+ </g>
+ <g transform="matrix(1 -.5 0 1 321 205)">
+ <use href="#pane" transform="translate(10 25) scale(.63 .87)"/><use href="#pane" transform="translate(52 25) scale(.63 .87)"/>
+ <rect x="96" y="24" width="41" height="94" fill="#1f5c4d"/><path d="M101 36H132V99H101Z" fill="#438477"/><path d="M106 73V85" stroke="#ffefbe" stroke-width="3"/>
+ <path d="M0 108H94M138 108H147" />
+ </g>
+ <path d="M131 92L284 16 480 114 321 193Z" fill="#deefdb"/>
+ <path d="M152 92L284 26 459 114 321 183Z" fill="#bddbc5"/>
+ <path d="M153 92L284 26V36L164 97M284 36L448 119" fill="#8dbba5"/>
+ <path d="M131 92L321 187V215L131 120Z" fill="#135346"/>
+ <path d="M321 187L480 108V136L321 215Z" fill="#226b57"/>
+ <path d="M131 92L284 15 480 108 321 187Z M151 92L284 25 459 108 321 177Z" fill="#eff6db" fill-rule="evenodd"/>
+ <path d="M131 114L321 209L480 130" stroke="#8dd2a1" stroke-width="2"/>
+ <path d="M213 90L255 69L307 95V106L265 127L213 101Z" fill="#81ac95"/>
+ <path d="M213 90L255 69L307 95L265 116Z" fill="#fff8dc"/>
+ <path d="M265 116V127M227 90L256 76M235 94L264 80M243 98L272 84M251 102L280 88M259 106L288 92" stroke="#619780"/>
+ <g transform="matrix(1 -.5 0 1 323 212)"><use href="#stripe" x="0" color="#fff6d5"/><use href="#stripe" x="24" color="#75c296"/><use href="#stripe" x="48" color="#fff6d5"/><use href="#stripe" x="72" color="#75c296"/><use href="#stripe" x="96" color="#fff6d5"/><use href="#stripe" x="120" color="#75c296"/></g>
+ <path d="M323 212L340 240V250L323 241Z" fill="#70a98d"/>
+ <use href="#tree" transform="translate(103 234) scale(.9)"/><use href="#tree" transform="translate(530 262) scale(.96)"/>
+ <use href="#box" transform="translate(136 239) scale(.86)"/><use href="#box" transform="translate(188 265) scale(.86)"/><use href="#box" transform="translate(166 218) scale(.86)"/>
+</g></svg>
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 78px; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: var(--paper);
-      font-family: var(--sans);
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-    }
-    body.menu-open { overflow: hidden; }
-    a { color: inherit; }
-    button, a { -webkit-tap-highlight-color: transparent; }
-    :focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
-
-    .container { width: min(calc(100% - 48px), var(--max)); margin-inline: auto; }
-    .section { padding: 92px 0; }
-    .eyebrow {
-      margin: 0 0 14px;
-      color: #147c78;
-      font: 750 12px/1.4 var(--mono);
-      letter-spacing: .15em;
-      text-transform: uppercase;
-    }
-    h1, h2, h3, p { margin-top: 0; }
-    h1, h2, h3 { letter-spacing: -.045em; }
-    h1 { max-width: 760px; margin-bottom: 24px; font-size: clamp(48px, 6.2vw, 82px); line-height: .98; }
-    h2 { max-width: 780px; margin-bottom: 20px; font-size: clamp(36px, 4.4vw, 58px); line-height: 1.02; }
-    h3 { margin-bottom: 10px; font-size: 20px; line-height: 1.25; }
-    p { color: var(--muted); font-size: 17px; line-height: 1.68; }
-    .lead { max-width: 760px; font-size: 20px; line-height: 1.6; }
-    .mono { font-family: var(--mono); }
-    .accent { color: var(--cyan); }
-
-    /* Navigation */
-    .site-nav {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      color: var(--white);
-      background: rgba(5, 12, 20, .91);
-      border-bottom: 1px solid var(--line-dark);
-      backdrop-filter: blur(18px);
-    }
-    .nav-inner {
-      min-height: 72px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 28px;
-    }
-    .wordmark {
-      display: inline-flex;
-      align-items: center;
-      gap: 11px;
-      color: var(--white);
-      font-size: 22px;
-      font-weight: 850;
-      letter-spacing: -.04em;
-      text-decoration: none;
-    }
-    .wordmark-mark {
-      position: relative;
-      width: 25px;
-      height: 25px;
-      border: 2px solid var(--cyan);
-      transform: rotate(45deg);
-    }
-    .wordmark-mark::before,
-    .wordmark-mark::after {
-      content: "";
-      position: absolute;
-      inset: 5px;
-      border: 1px solid var(--cyan);
-    }
-    .wordmark-mark::after { inset: 10px; background: var(--cyan); }
-    .nav-links { display: flex; align-items: center; gap: 28px; }
-    .nav-links a {
-      color: #b9c8d2;
-      font-size: 14px;
-      font-weight: 650;
-      text-decoration: none;
-      transition: color .2s ease;
-    }
-    .nav-links a:hover { color: var(--white); }
-    .nav-cta,
-    .button {
-      min-height: 48px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 23px;
-      color: var(--night) !important;
-      background: var(--cyan);
-      border: 1px solid var(--cyan);
-      border-radius: 7px;
-      font-size: 15px;
-      font-weight: 800;
-      text-decoration: none;
-      transition: transform .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
-    }
-    .nav-cta { min-height: 40px; padding-inline: 17px; }
-    .button:hover,
-    .nav-cta:hover {
-      background: var(--cyan-soft);
-      border-color: var(--cyan-soft);
-      transform: translateY(-2px);
-      box-shadow: 0 12px 30px rgba(53, 221, 209, .18);
-    }
-    .button-ghost { color: var(--white) !important; background: transparent; border-color: rgba(255, 255, 255, .25); }
-    .button-ghost:hover { color: var(--cyan-soft) !important; background: rgba(255, 255, 255, .05); border-color: var(--cyan); box-shadow: none; }
-    .menu-button {
-      display: none;
-      width: 42px;
-      height: 42px;
-      padding: 9px;
-      color: var(--white);
-      background: transparent;
-      border: 1px solid var(--line-dark);
-      border-radius: 7px;
-    }
-    .menu-button span { display: block; width: 21px; height: 2px; margin: 4px auto; background: currentColor; }
-
-    /* Hero */
-    .hero {
-      position: relative;
-      overflow: hidden;
-      color: var(--white);
-      background:
-        radial-gradient(circle at 78% 34%, rgba(35, 138, 150, .23), transparent 27%),
-        linear-gradient(145deg, #050c14 0%, #071321 58%, #0a1b2b 100%);
-    }
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      opacity: .28;
-      background-image:
-        linear-gradient(rgba(91, 159, 174, .12) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(91, 159, 174, .12) 1px, transparent 1px);
-      background-size: 54px 54px;
-      mask-image: linear-gradient(to right, black, transparent 82%);
-    }
-    .hero-inner {
-      position: relative;
-      z-index: 1;
-      min-height: 720px;
-      display: grid;
-      grid-template-columns: 1.07fr .93fr;
-      align-items: center;
-      gap: 68px;
-      padding-block: 86px 96px;
-    }
-    .hero h1 { color: var(--white); }
-    .hero h1 span { color: var(--cyan); }
-    .hero .eyebrow { color: var(--cyan); }
-    .hero-copy > p { max-width: 720px; color: #b6c7d1; font-size: 18px; }
-    .hero .plain-pitch {
-      max-width: 690px;
-      margin-bottom: 20px;
-      padding-left: 18px;
-      color: var(--white);
-      border-left: 3px solid var(--lime);
-      font-size: clamp(20px, 2vw, 25px);
-      font-weight: 800;
-      line-height: 1.35;
-      letter-spacing: -.02em;
-    }
-    .hero .hero-detail { margin: 22px 0 0; color: #aebfca; font-size: 16px; line-height: 1.6; }
-    .hero-founder { margin: 20px 0 0; color: #b9cad3 !important; font-size: 14px !important; line-height: 1.5 !important; }
-    .hero-founder strong { color: var(--white); }
-    .hero-founder a,
-    .contact-fallback a { color: var(--cyan-soft); font-weight: 750; text-underline-offset: 3px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin: 28px 0 15px; }
-    .contact-fallback { margin: 0 !important; color: #89a0ad !important; font-size: 13px !important; }
-    .scope-line {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-    .scope-line li {
-      padding: 8px 10px;
-      color: #adc0cb;
-      background: rgba(255,255,255,.035);
-      border: 1px solid var(--line-dark);
-      border-radius: 5px;
-      font: 650 11px/1.2 var(--mono);
-      letter-spacing: .03em;
-      text-transform: uppercase;
-    }
-    .scope-line li::before { content: "●"; margin-right: 7px; color: var(--lime); font-size: 8px; }
-
-    .signal-console {
-      position: relative;
-      min-height: 490px;
-      overflow: hidden;
-      background: rgba(7, 19, 31, .88);
-      border: 1px solid rgba(89, 184, 192, .29);
-      border-radius: var(--radius);
-      box-shadow: 0 35px 100px rgba(0,0,0,.38), inset 0 0 60px rgba(25, 124, 136, .08);
-    }
-    .signal-console::before {
-      content: "";
-      position: absolute;
-      z-index: 2;
-      inset: -20% 0 auto;
-      height: 22%;
-      background: linear-gradient(to bottom, transparent, rgba(53, 221, 209, .07), transparent);
-      animation: scan 6s linear infinite;
-      pointer-events: none;
-    }
-    .console-bar {
-      min-height: 48px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      padding: 0 18px;
-      color: #8fa6b4;
-      border-bottom: 1px solid var(--line-dark);
-      font: 650 11px/1.2 var(--mono);
-      letter-spacing: .07em;
-      text-transform: uppercase;
-    }
-    .console-status { color: var(--lime); }
-    .console-status::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 7px; background: var(--lime); border-radius: 50%; box-shadow: 0 0 12px rgba(170, 240, 111, .8); }
-    .console-body { padding: 24px; }
-    .console-label { color: #8aa2b0; font: 650 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
-    .console-title { margin: 8px 0 22px; color: var(--white); font-size: 21px; font-weight: 780; letter-spacing: -.025em; }
-    .queue { display: grid; gap: 10px; }
-    .queue-row {
-      display: grid;
-      grid-template-columns: 31px 1fr auto;
-      align-items: center;
-      gap: 13px;
-      padding: 15px;
-      background: rgba(255,255,255,.035);
-      border: 1px solid rgba(255,255,255,.07);
-      border-left: 2px solid var(--cyan);
-      transition: background .2s ease, transform .2s ease;
-    }
-    .queue-row:hover { background: rgba(53,221,209,.06); transform: translateX(4px); }
-    .queue-rank { color: var(--cyan); font: 800 13px/1 var(--mono); }
-    .queue-name { color: var(--white); font-size: 14px; font-weight: 750; }
-    .queue-reason { margin-top: 4px; color: #8299a8; font-size: 12px; line-height: 1.35; }
-    .queue-action { color: var(--lime); font: 750 10px/1.3 var(--mono); letter-spacing: .08em; text-align: right; text-transform: uppercase; }
-    .console-footer {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      margin-top: 19px;
-      border: 1px solid var(--line-dark);
-    }
-    .console-metric { padding: 14px 12px; border-right: 1px solid var(--line-dark); }
-    .console-metric:last-child { border-right: 0; }
-    .console-metric strong { display: block; color: var(--cyan-soft); font: 750 12px/1.2 var(--mono); }
-    .console-metric span { display: block; margin-top: 5px; color: #718b9a; font-size: 10px; line-height: 1.35; }
-    .practitioner-line {
-      padding: 18px 30px;
-      color: #b9cad3;
-      border-top: 1px solid var(--line-dark);
-      font-size: 13px;
-      line-height: 1.5;
-      text-align: center;
-    }
-    .practitioner-line strong { color: var(--cyan-soft); }
-
-    .proof-strip { color: var(--white); background: #07111c; border-block: 1px solid var(--line-dark); }
-    .proof-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
-    .proof-item { padding: 28px 30px; border-right: 1px solid var(--line-dark); }
-    .proof-item:last-child { border-right: 0; }
-    .proof-item strong { display: block; color: var(--cyan); font: 800 12px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
-    .proof-item span { display: block; margin-top: 8px; color: #9fb1bd; font-size: 14px; line-height: 1.45; }
-
-    /* The product */
-    .decision { background: var(--paper); }
-    .decision-head { display: grid; grid-template-columns: 1fr .82fr; align-items: end; gap: 70px; margin-bottom: 50px; }
-    .decision-head p { margin-bottom: 2px; }
-    .answer-compare {
-      display: grid;
-      grid-template-columns: .88fr 1.12fr;
-      overflow: hidden;
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: 0 20px 60px rgba(8, 27, 44, .08);
-    }
-    .answer-panel { padding: 36px; }
-    .answer-panel:first-child { background: #e9eff2; }
-    .answer-panel:last-child { color: var(--white); background: var(--ink); }
-    .answer-panel .panel-label { margin-bottom: 22px; color: #4d6576; font: 800 11px/1.3 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
-    .answer-panel:last-child .panel-label { color: var(--cyan); }
-    .answer-panel h3 { font-size: 27px; }
-    .answer-panel:last-child h3 { color: var(--white); }
-    .answer-panel p { font-size: 15px; }
-    .answer-panel:last-child p { color: #adbfca; }
-    .answer-list { margin: 26px 0 0; padding: 0; list-style: none; }
-    .answer-list li {
-      position: relative;
-      margin: 13px 0;
-      padding-left: 23px;
-      color: #4f6574;
-      font-size: 14px;
-      line-height: 1.45;
-    }
-    .answer-list li::before { content: "—"; position: absolute; left: 0; color: #8ba0ad; }
-    .answer-panel:last-child .answer-list li { color: #d3dee4; }
-    .answer-panel:last-child .answer-list li::before { content: "✓"; color: var(--lime); }
-
-    .workflow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 32px; background: var(--line); border: 1px solid var(--line); }
-    .workflow-step { min-height: 185px; padding: 29px; background: var(--white); }
-    .workflow-step .step { color: #147c78; font: 800 11px/1 var(--mono); letter-spacing: .12em; }
-    .workflow-step h3 { margin-top: 28px; }
-    .workflow-step p { margin-bottom: 0; font-size: 14px; }
-
-    /* Evidence output */
-    .evidence {
-      position: relative;
-      overflow: hidden;
-      color: var(--white);
-      background: var(--night);
-    }
-    .evidence::after {
-      content: "";
-      position: absolute;
-      width: 480px;
-      height: 480px;
-      right: -170px;
-      bottom: -240px;
-      border: 1px solid rgba(53,221,209,.14);
-      border-radius: 50%;
-      box-shadow: 0 0 0 70px rgba(53,221,209,.025), 0 0 0 140px rgba(53,221,209,.018);
-    }
-    .evidence-layout {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: .78fr 1.22fr;
-      align-items: center;
-      gap: 76px;
-    }
-    .evidence h2, .evidence h3 { color: var(--white); }
-    .evidence .eyebrow { color: var(--cyan); }
-    .evidence-copy p { color: #aebfca; }
-    .evidence-list { margin: 30px 0 0; padding: 0; list-style: none; }
-    .evidence-list li {
-      position: relative;
-      margin: 15px 0;
-      padding-left: 27px;
-      color: #d3dee4;
-      font-size: 15px;
-      line-height: 1.5;
-    }
-    .evidence-list li::before { content: "▹"; position: absolute; left: 0; color: var(--cyan); font-family: var(--mono); }
-
-    .brief {
-      overflow: hidden;
-      color: var(--ink);
-      background: #f9fbfb;
-      border: 1px solid rgba(255,255,255,.18);
-      border-radius: 10px;
-      box-shadow: 0 35px 90px rgba(0,0,0,.3);
-      transform: rotate(1deg);
-      transition: transform .3s ease;
-    }
-    .brief:hover { transform: rotate(0deg) translateY(-3px); }
-    .brief-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 18px;
-      padding: 15px 20px;
-      color: #bcd0da;
-      background: #0b2030;
-      font: 700 10px/1.2 var(--mono);
-      letter-spacing: .1em;
-      text-transform: uppercase;
-    }
-    .brief-demo { color: var(--amber); }
-    .brief-body { padding: 30px; }
-    .brief-location { margin-bottom: 7px; color: #497083; font: 750 11px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
-    .brief h3 { margin-bottom: 21px; color: var(--ink); font-size: 26px; }
-    .brief-summary { display: grid; grid-template-columns: 145px 1fr; gap: 23px; margin-bottom: 23px; }
-    .score-block { display: grid; place-items: center; min-height: 138px; text-align: center; background: #e7f6f4; border: 1px solid #bce5e1; }
-    .score-block strong { display: block; color: #0a6965; font: 850 42px/1 var(--mono); }
-    .score-block span { display: block; margin-top: 7px; color: #4d6c71; font: 650 9px/1.4 var(--mono); text-transform: uppercase; }
-    .why-block { padding: 18px 19px; background: #edf1f3; border-left: 3px solid var(--cyan); }
-    .why-block strong { display: block; margin-bottom: 8px; font-size: 13px; }
-    .why-block p { margin: 0; color: #4e6472; font-size: 13px; line-height: 1.5; }
-    .brief-grid { display: grid; grid-template-columns: repeat(2, 1fr); border: 1px solid var(--line); }
-    .brief-cell { min-height: 92px; padding: 14px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .brief-cell:nth-child(2n) { border-right: 0; }
-    .brief-cell:nth-last-child(-n+2) { border-bottom: 0; }
-    .brief-cell span { display: block; color: #617888; font: 750 9px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
-    .brief-cell strong { display: block; margin-top: 8px; color: var(--ink); font-size: 13px; line-height: 1.4; }
-    .brief-next { margin-top: 19px; padding: 15px 17px; color: #12364a; background: #fff4de; border: 1px solid #f0d397; font-size: 12px; line-height: 1.5; }
-    .brief-next strong { color: #785000; }
-    .brief-foot { margin: 14px 0 0; color: #7f909a; font: 600 9px/1.4 var(--mono); }
-
-    /* Pilot */
-    .pilot { background: #ecf2f3; }
-    .pilot-head { display: grid; grid-template-columns: 1fr .72fr; align-items: end; gap: 70px; margin-bottom: 45px; }
-    .pilot-head p { margin-bottom: 3px; }
-    .pilot-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 24px; }
-    .pilot-process { background: var(--white); border: 1px solid var(--line); }
-    .pilot-row {
-      display: grid;
-      grid-template-columns: 54px 132px 1fr;
-      align-items: start;
-      gap: 16px;
-      padding: 24px 27px;
-      border-bottom: 1px solid var(--line);
-    }
-    .pilot-row:last-child { border-bottom: 0; }
-    .pilot-row .step { color: #14817b; font: 850 12px/1.4 var(--mono); }
-    .pilot-row strong { font-size: 15px; }
-    .pilot-row p { margin: 0; font-size: 14px; line-height: 1.5; }
-    .pilot-result {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 31px;
-      color: var(--white);
-      background: var(--ink);
-      border: 1px solid var(--ink);
-    }
-    .pilot-result .eyebrow { color: var(--cyan); }
-    .pilot-result h3 { color: var(--white); font-size: 27px; }
-    .pilot-result > div > p { color: #adbfca; font-size: 15px; }
-    .result-list { margin: 25px 0 32px; padding: 0; list-style: none; }
-    .result-list li {
-      display: flex;
-      justify-content: space-between;
-      gap: 18px;
-      padding: 13px 0;
-      color: #d9e3e8;
-      border-bottom: 1px solid var(--line-dark);
-      font-size: 13px;
-    }
-    .result-list li span:last-child { color: var(--lime); font-family: var(--mono); text-align: right; }
-    .pilot-scope { margin-top: 25px; color: #859ba8; font: 650 10px/1.6 var(--mono); text-transform: uppercase; }
-    .pilot-boundary { margin: 22px 0 0; color: #607887; font-size: 12px; line-height: 1.55; }
-    .pilot-price { margin: 25px 0 6px; padding: 19px; background: rgba(53,221,209,.06); border: 1px solid rgba(53,221,209,.22); }
-    .pilot-price span { display: block; color: #92a9b6; font: 750 10px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
-    .pilot-price strong { display: block; margin: 8px 0 5px; color: var(--white); font-size: 27px; letter-spacing: -.035em; }
-    .pilot-price small { color: #aebfca; font-size: 12px; line-height: 1.4; }
-
-    /* Trust and footer */
-    .trust { color: var(--white); background: #07111c; border-top: 1px solid var(--line-dark); }
-    .trust-layout { display: grid; grid-template-columns: .85fr 1.15fr; gap: 70px; }
-    .trust h2 { color: var(--white); }
-    .trust p { color: #a9bac5; }
-    .trust-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line-dark); border: 1px solid var(--line-dark); }
-    .trust-item { min-height: 142px; padding: 24px; background: #0a1724; }
-    .trust-item strong { display: block; color: var(--cyan-soft); font: 750 11px/1.35 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
-    .trust-item span { display: block; margin-top: 10px; color: #9eb0bb; font-size: 13px; line-height: 1.5; }
-    .founder-note { margin-top: 27px; padding-top: 24px; color: #8399a6; border-top: 1px solid var(--line-dark); font-size: 13px; }
-    .founder-profile { margin: 24px 0 0; padding: 22px; background: #0a1724; border-left: 3px solid var(--cyan); }
-    .founder-profile strong { display: block; color: var(--white); font-size: 16px; }
-    .founder-profile span { display: block; margin-top: 7px; color: #9fb2bd; font-size: 13px; line-height: 1.5; }
-    .founder-profile a { color: var(--cyan-soft); font-weight: 750; text-underline-offset: 3px; }
-
-    .faq { background: var(--paper); }
-    .faq-head { display: grid; grid-template-columns: .8fr 1.2fr; align-items: end; gap: 70px; margin-bottom: 42px; }
-    .faq-head p { margin-bottom: 3px; }
-    .faq-list { border-top: 1px solid var(--line); }
-    .faq-list details { border-bottom: 1px solid var(--line); }
-    .faq-list summary {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 25px;
-      padding: 24px 0;
-      color: var(--ink);
-      cursor: pointer;
-      font-size: 18px;
-      font-weight: 780;
-      list-style: none;
-    }
-    .faq-list summary::-webkit-details-marker { display: none; }
-    .faq-list summary::after { content: "+"; color: #147c78; font: 800 24px/1 var(--mono); }
-    .faq-list details[open] summary::after { content: "−"; }
-    .faq-list details p { max-width: 850px; margin: -5px 0 24px; font-size: 15px; }
-
-    .final-cta {
-      color: var(--night);
-      background: var(--cyan);
-    }
-    .cta-inner {
-      min-height: 255px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 60px;
-      padding-block: 54px;
-    }
-    .final-cta .eyebrow { color: #075753; }
-    .final-cta h2 { max-width: 700px; margin-bottom: 0; color: var(--night); }
-    .final-cta .button { flex: 0 0 auto; color: var(--white) !important; background: var(--night); border-color: var(--night); }
-    .final-cta .button:hover { color: var(--night) !important; background: var(--white); border-color: var(--white); box-shadow: 0 12px 30px rgba(5,12,20,.15); }
-    .cta-actions { flex: 0 0 auto; text-align: center; }
-    .cta-actions .contact-fallback { margin-top: 11px !important; color: #155d59 !important; }
-    .cta-actions .contact-fallback a { color: #073b38; }
-
-    footer { color: #8195a2; background: var(--night); border-top: 1px solid var(--line-dark); }
-    .footer-inner {
-      min-height: 100px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 25px;
-      padding-block: 25px;
-    }
-    footer p { margin: 0; color: #8195a2; font-size: 12px; line-height: 1.5; }
-    footer a { color: #bed0d9; }
-
-    .reveal { opacity: 1; transform: none; }
-    .js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s cubic-bezier(.2,.8,.2,1), transform .65s cubic-bezier(.2,.8,.2,1); }
-    .js .reveal.visible { opacity: 1; transform: translateY(0); }
-    @keyframes scan { from { top: -24%; } to { top: 110%; } }
-
-    @media (max-width: 980px) {
-      .hero-inner,
-      .decision-head,
-      .evidence-layout,
-      .pilot-head,
-      .trust-layout,
-      .faq-head { grid-template-columns: 1fr; gap: 42px; }
-      .hero-inner { padding-block: 72px; }
-      .signal-console { max-width: 700px; }
-      .answer-compare { grid-template-columns: 1fr; }
-      .pilot-grid { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 760px) {
-      .container { width: min(calc(100% - 32px), var(--max)); }
-      .section { padding: 72px 0; }
-      .nav-links { display: flex; margin-left: auto; }
-      .nav-links a:not(.nav-cta) { display: none; }
-      .js .menu-button { display: block; }
-      .js .nav-links {
-        margin-left: 0;
-      }
-      .nav-links {
-        gap: 0;
-      }
-      .js .nav-links { position: fixed; inset: 72px 0 auto; display: none; flex-direction: column; align-items: stretch; padding: 18px 16px 24px; background: rgba(5,12,20,.98); border-bottom: 1px solid var(--line-dark); }
-      .js .nav-links.open { display: flex; }
-      .js .nav-links a { display: block; padding: 15px; border-bottom: 1px solid var(--line-dark); }
-      .js .nav-links .nav-cta { margin-top: 14px; border-bottom: 0; }
-      .hero-inner { min-height: auto; padding-block: 64px 70px; }
-      h1 { font-size: clamp(43px, 13vw, 64px); }
-      .hero-copy > p { font-size: 16px; }
-      .hero .plain-pitch { font-size: 20px; }
-      .signal-console { min-height: 0; }
-      .queue-row { grid-template-columns: 28px 1fr; }
-      .queue-action { grid-column: 2; text-align: left; }
-      .console-footer,
-      .proof-grid,
-      .workflow,
-      .brief-summary,
-      .trust-grid { grid-template-columns: 1fr; }
-      .console-metric,
-      .proof-item { border-right: 0; border-bottom: 1px solid var(--line-dark); }
-      .console-metric:last-child,
-      .proof-item:last-child { border-bottom: 0; }
-      .answer-panel { padding: 27px; }
-      .workflow { gap: 1px; }
-      .brief { transform: none; }
-      .brief-grid { grid-template-columns: 1fr; }
-      .brief-cell,
-      .brief-cell:nth-child(2n),
-      .brief-cell:nth-last-child(-n+2) { border-right: 0; border-bottom: 1px solid var(--line); }
-      .brief-cell:last-child { border-bottom: 0; }
-      .pilot-row { grid-template-columns: 44px 1fr; }
-      .pilot-row p { grid-column: 2; }
-      .cta-inner { align-items: flex-start; flex-direction: column; gap: 30px; }
-      .footer-inner { align-items: flex-start; flex-direction: column; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-      .js .reveal { opacity: 1; transform: none; }
-    }
-  </style>
-</head>
-<body>
-  <nav class="site-nav" aria-label="Main navigation">
-    <div class="container nav-inner">
-      <a class="wordmark" href="#top" aria-label="Locivra home">
-        <span class="wordmark-mark" aria-hidden="true"></span>
-        <span>Locivra</span>
-      </a>
-      <button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <div class="nav-links">
-        <a href="#product">Product</a>
-        <a href="#evidence">Evidence</a>
-        <a href="#pilot">Pilot</a>
-        <a href="#faq">FAQ</a>
-        <!--email_off--><a class="nav-cta" href="mailto:alexbabb37@gmail.com?subject=Locivra%20portfolio%20pilot">Start a pilot</a><!--/email_off-->
-      </div>
-    </div>
-  </nav>
-
-  <main id="top">
-    <section class="hero">
-      <div class="container hero-inner">
-        <div class="hero-copy reveal">
-          <p class="eyebrow">Physical-security decision intelligence · Toronto</p>
-          <h1>Know which locations need <span>security attention first.</span></h1>
-          <p class="plain-pitch">Locivra tells you where to inspect first—and shows why the data says so.</p>
-          <ul class="scope-line" aria-label="Product boundaries">
-            <li>Historical reported crime</li>
-            <li>Decision support</li>
-            <li>Not crime prediction</li>
-          </ul>
-          <p class="hero-detail">Locivra applies one documented method across 5–20 locations, ranks where deeper security review should start, and shows the evidence and uncertainty behind every position.</p>
-          <p class="hero-founder"><strong>Built by Alex Babb</strong>, a final-year Criminal Justice and Public Policy student at the University of Guelph. <a href="https://ca.linkedin.com/in/alexbabb-uofg" target="_blank" rel="noopener noreferrer">View Alex’s profile</a>.</p>
-          <div class="hero-actions">
-            <!--email_off--><a class="button" href="mailto:alexbabb37@gmail.com?subject=Locivra%20portfolio%20pilot">Start a pilot</a><!--/email_off-->
-            <a class="button button-ghost" href="#product">See the decision workflow</a>
-          </div>
-          <p class="contact-fallback">Prefer not to email? <a href="https://ca.linkedin.com/in/alexbabb-uofg" target="_blank" rel="noopener noreferrer">Message Alex on LinkedIn</a>.</p>
-        </div>
-
-        <div class="signal-console reveal" aria-label="Illustrative Locivra portfolio review queue">
-          <div class="console-bar">
-            <span>LOCIVRA / PORTFOLIO SIGNAL</span>
-            <span class="console-status">Review ready</span>
-          </div>
-          <div class="console-body">
-            <span class="console-label">Illustrative portfolio · 10 locations</span>
-            <div class="console-title">Security review queue</div>
-            <div class="queue">
-              <div class="queue-row">
-                <span class="queue-rank">01</span>
-                <div>
-                  <div class="queue-name">Queen–Spadina site</div>
-                  <div class="queue-reason">Multiple elevated contributors · verify late-hour theft signal</div>
-                </div>
-                <span class="queue-action">Review first</span>
-              </div>
-              <div class="queue-row">
-                <span class="queue-rank">02</span>
-                <div>
-                  <div class="queue-name">Yonge–Eglinton site</div>
-                  <div class="queue-reason">Mixed recent direction · internal incident check required</div>
-                </div>
-                <span class="queue-action">Validate</span>
-              </div>
-              <div class="queue-row">
-                <span class="queue-rank">03</span>
-                <div>
-                  <div class="queue-name">North York West site</div>
-                  <div class="queue-reason">Lower relative exposure · no immediate escalation signal</div>
-                </div>
-                <span class="queue-action">Monitor</span>
-              </div>
-            </div>
-            <div class="console-footer">
-              <div class="console-metric"><strong>PROVENANCE</strong><span>Source and coverage recorded</span></div>
-              <div class="console-metric"><strong>SENSITIVITY</strong><span>Radius and weighting tested</span></div>
-              <div class="console-metric"><strong>NEXT ACTION</strong><span>Validation question assigned</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="proof-strip" aria-label="Locivra product summary">
-      <div class="container proof-grid">
-        <div class="proof-item"><strong>One method</strong><span>The same documented logic is applied across every submitted site.</span></div>
-        <div class="proof-item"><strong>One review order</strong><span>Limited security attention is focused where the evidence is strongest.</span></div>
-        <div class="proof-item"><strong>One decision record</strong><span>Drivers, limits, validation questions and next actions stay attached.</span></div>
-      </div>
-      <div class="container practitioner-line"><strong>Practitioner-shaped:</strong> the method has been refined through feedback from people working in CPTED, public safety and retail loss prevention.</div>
-    </section>
-
-    <section class="section decision" id="product">
-      <div class="container">
-        <div class="decision-head reveal">
-          <div>
-            <p class="eyebrow">The decision, not the dataset</p>
-            <h2>Public data is the input. The product is the review process.</h2>
-          </div>
-          <p>General AI can summarize a public dataset. Locivra is built to apply consistent assumptions across an entire portfolio, expose what changed the result, and turn the output into a reviewable next step.</p>
-        </div>
-
-        <div class="answer-compare reveal">
-          <div class="answer-panel">
-            <div class="panel-label">A one-off prompt</div>
-            <h3>Provides an answer.</h3>
-            <p>Useful for exploration, but difficult to repeat or defend as a portfolio decision.</p>
-            <ul class="answer-list">
-              <li>Assumptions may change between requests</li>
-              <li>Sites may not be compared on one baseline</li>
-              <li>Uncertainty can disappear inside the summary</li>
-              <li>No built-in validation or decision trail</li>
-            </ul>
-          </div>
-          <div class="answer-panel">
-            <div class="panel-label">The Locivra workflow</div>
-            <h3>Creates a review order your team can challenge.</h3>
-            <p>The result is not an automated verdict. It is a documented starting point for security, loss-prevention, risk and property teams.</p>
-            <ul class="answer-list">
-              <li>Same source, radius and scoring profile across every site</li>
-              <li>Category drivers, trends and sensitivity shown separately</li>
-              <li>Small samples, missing data and conflicting signals flagged</li>
-              <li>Each priority ends with a validation question and next action</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="workflow reveal" aria-label="Locivra workflow">
-          <article class="workflow-step">
-            <span class="step">01 / COMPARE</span>
-            <h3>See the portfolio</h3>
-            <p>Load the submitted locations and measure each one using the same analysis settings.</p>
-          </article>
-          <article class="workflow-step">
-            <span class="step">02 / EXPLAIN</span>
-            <h3>See what moved the rank</h3>
-            <p>Separate raw incident volume, weighted exposure, historical direction and uncertainty.</p>
-          </article>
-          <article class="workflow-step">
-            <span class="step">03 / VALIDATE</span>
-            <h3>Make the next decision</h3>
-            <p>Compare the external signal with internal incidents, site knowledge and operating context.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section evidence" id="evidence">
-      <div class="container evidence-layout">
-        <div class="evidence-copy reveal">
-          <p class="eyebrow">Decision-ready evidence</p>
-          <h2>A score without a “why” is noise.</h2>
-          <p>Every priority needs enough evidence for a manager to understand it, question it and decide what happens next.</p>
-          <ul class="evidence-list">
-            <li>Relative portfolio rank and category contributors</li>
-            <li>Raw-count and weighted-exposure changes labeled separately</li>
-            <li>Coverage, missing-data and low-volume warnings</li>
-            <li>Radius and weighting sensitivity where the result may move</li>
-            <li>A plain-language validation question for the team</li>
-          </ul>
-        </div>
-
-        <article class="brief reveal" aria-label="Illustrative Locivra decision brief">
-          <div class="brief-top">
-            <span>LOCIVRA / LOCATION EVIDENCE RECORD</span>
-            <span class="brief-demo">Sample record</span>
-          </div>
-          <div class="brief-body">
-            <div class="brief-location">Review order 01 of 10 · Queen–Spadina site</div>
-            <h3>Why this location is first</h3>
-            <div class="brief-summary">
-              <div class="score-block">
-                <div><strong>82</strong><span>Relative review score<br>not probability</span></div>
-              </div>
-              <div class="why-block">
-                <strong>Decision summary</strong>
-                <p>Several categories are elevated at once. The theft signal is the largest contributor, but mixed historical direction means internal incident and site-level validation should happen before controls are selected.</p>
-              </div>
-            </div>
-            <div class="brief-grid">
-              <div class="brief-cell"><span>Primary contributor</span><strong>Theft over $5,000 exposure</strong></div>
-              <div class="brief-cell"><span>Historical direction</span><strong>6-month rise / 12-month decline · mixed</strong></div>
-              <div class="brief-cell"><span>Boundary sensitivity</span><strong>Material across tested radii</strong></div>
-              <div class="brief-cell"><span>Evidence quality</span><strong>Coverage recorded · low counts flagged</strong></div>
-            </div>
-            <div class="brief-next"><strong>Next validation question:</strong> Do internal incident, loss and site-condition records support the external theft signal?</div>
-            <p class="brief-foot">Historical reported-crime analysis. Decision support—not crime prediction, a safety certification or a replacement for site review.</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section pilot" id="pilot">
-      <div class="container">
-        <div class="pilot-head reveal">
-          <div>
-            <p class="eyebrow">A bounded validation pilot</p>
-            <h2>The pilot succeeds only if it improves a real decision.</h2>
-          </div>
-          <p>Before analysis begins, the team agrees on the portfolio, the decision being tested and how usefulness will be measured.</p>
-        </div>
-
-        <div class="pilot-grid reveal">
-          <div class="pilot-process">
-            <div class="pilot-row">
-              <span class="step">01</span>
-              <strong>Baseline</strong>
-              <p>Document the current review process, time required and existing priorities.</p>
-            </div>
-            <div class="pilot-row">
-              <span class="step">02</span>
-              <strong>Analyze</strong>
-              <p>Rank 5–20 Toronto locations and produce portfolio and location evidence records.</p>
-            </div>
-            <div class="pilot-row">
-              <span class="step">03</span>
-              <strong>Validate</strong>
-              <p>Compare the findings with internal incidents, practitioner knowledge and operating context.</p>
-            </div>
-            <div class="pilot-row">
-              <span class="step">04</span>
-              <strong>Measure</strong>
-              <p>Record where the evidence supported, challenged or changed the existing review plan.</p>
-            </div>
-          </div>
-
-          <aside class="pilot-result">
-            <div>
-              <p class="eyebrow">What the scorecard measures</p>
-              <h3>Operational value before unproven promises.</h3>
-              <p>Early ROI is about improving how limited review capacity is used.</p>
-              <ul class="result-list">
-                <li><span>Triage time</span><span>Hours returned</span></li>
-                <li><span>Review capacity</span><span>Focused / deferred</span></li>
-                <li><span>Priority decisions</span><span>Supported / challenged</span></li>
-                <li><span>Portfolio blind spots</span><span>Sites surfaced</span></li>
-              </ul>
-              <div class="pilot-price">
-                <span>Typical pilot</span>
-                <strong>$2,500 CAD</strong>
-                <small>Up to 10 Toronto locations. Larger portfolios are scoped separately.</small>
-              </div>
-            </div>
-            <div>
-              <!--email_off--><a class="button" href="mailto:alexbabb37@gmail.com?subject=Locivra%20portfolio%20pilot">Start a pilot</a><!--/email_off-->
-              <p class="pilot-scope">Up to 10 locations · 4–6 weeks · about 2 hours of client-team time</p>
-            </div>
-          </aside>
-        </div>
-        <p class="pilot-boundary">Locivra does not claim savings, loss reduction or crime prevention without client evidence. A pilot is designed to test whether the workflow improves prioritization, clarity and resource allocation in the client’s actual process.</p>
-      </div>
-    </section>
-
-    <section class="section trust">
-      <div class="container trust-layout">
-        <div class="reveal">
-          <p class="eyebrow">Founder and method</p>
-          <h2>Built in Toronto for decisions Toronto teams actually face.</h2>
-          <p>Locivra began with a practical question: when one team is responsible for many locations, how can it decide where limited security attention should go first?</p>
-          <div class="founder-profile"><strong>Alex Babb · Founder</strong><span>Final-year Criminal Justice and Public Policy student at the University of Guelph. Building Locivra around transparent Toronto Police Service Open Data and practitioner feedback. <a href="https://ca.linkedin.com/in/alexbabb-uofg" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a>.</span></div>
-          <p class="founder-note">Locivra is validation-stage. Its method, assumptions, scope and limitations are made visible so clients can challenge the output before acting.</p>
-        </div>
-        <div class="trust-grid reveal">
-          <div class="trust-item"><strong>Data provenance</strong><span>Public source, coverage period and analysis settings are documented in the output.</span></div>
-          <div class="trust-item"><strong>Reproducible method</strong><span>The same configured inputs and method are intended to produce the same result.</span></div>
-          <div class="trust-item"><strong>Visible uncertainty</strong><span>Small samples, missing data, conflicting trends and sensitive boundaries are flagged.</span></div>
-          <div class="trust-item"><strong>Human validation</strong><span>Internal records, site knowledge and professional review remain part of the decision.</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section faq" id="faq">
-      <div class="container">
-        <div class="faq-head reveal">
-          <div>
-            <p class="eyebrow">Buyer questions</p>
-            <h2>What security and risk teams usually ask first.</h2>
-          </div>
-          <p>Clear boundaries make the product easier to evaluate. These answers are intentionally direct.</p>
-        </div>
-        <div class="faq-list reveal">
-          <details>
-            <summary>What data does Locivra use?</summary>
-            <p>The current Toronto analysis uses Toronto Police Service Open Data for Assault, Robbery, Break and Enter, Auto Theft and Theft Over $5,000. Every report states the data source, coverage dates, analysis radius and configured scoring profile.</p>
-          </details>
-          <details>
-            <summary>How current is the information?</summary>
-            <p>Locivra is historical decision support, not live incident monitoring. Each report shows its exact coverage end date so a reviewer can see how current the underlying file is before relying on the result.</p>
-          </details>
-          <details>
-            <summary>What happens to client data?</summary>
-            <p>A location list and a defined decision are enough to begin. Internal incident or loss records are optional validation inputs. Data-handling, access and retention requirements are agreed before any internal records are exchanged; Locivra does not currently claim a formal enterprise security certification.</p>
-          </details>
-          <details>
-            <summary>Is the result auditable or a safety certification?</summary>
-            <p>The output records sources, dates, settings, missing-data warnings, sensitivity checks and limitations so the analysis can be reviewed. It is not an insurance assessment, crime prediction or certification that a site is safe or unsafe.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <section class="final-cta">
-      <div class="container cta-inner">
-        <div>
-          <p class="eyebrow">Start with one portfolio decision</p>
-          <h2>Which locations should your team review first—and can you explain why?</h2>
-        </div>
-        <div class="cta-actions">
-          <!--email_off--><a class="button" href="mailto:alexbabb37@gmail.com?subject=Locivra%20portfolio%20pilot">Start a pilot</a><!--/email_off-->
-          <p class="contact-fallback">Or <a href="https://ca.linkedin.com/in/alexbabb-uofg" target="_blank" rel="noopener noreferrer">message Alex on LinkedIn</a></p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container footer-inner">
-      <p><strong>Locivra</strong><br>Founded by Alex Babb · Toronto, Ontario</p>
-      <p>Historical reported-crime decision support · <!--email_off--><a href="mailto:alexbabb37@gmail.com">alexbabb37@gmail.com</a><!--/email_off--> · <a href="https://ca.linkedin.com/in/alexbabb-uofg" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
-      <p>© 2026 Locivra</p>
-    </div>
-  </footer>
-
-  <script>
-    const menuButton = document.querySelector(".menu-button");
-    const navLinks = document.querySelector(".nav-links");
-
-    menuButton?.addEventListener("click", () => {
-      const isOpen = navLinks.classList.toggle("open");
-      document.body.classList.toggle("menu-open", isOpen);
-      menuButton.setAttribute("aria-expanded", String(isOpen));
-      menuButton.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
-    });
-
-    document.querySelectorAll(".nav-links a").forEach((link) => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        document.body.classList.remove("menu-open");
-        menuButton?.setAttribute("aria-expanded", "false");
-      });
-    });
-
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const reveals = document.querySelectorAll(".reveal");
-
-    if (reduceMotion || !("IntersectionObserver" in window)) {
-      reveals.forEach((element) => element.classList.add("visible"));
-    } else {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.13 });
-      reveals.forEach((element) => observer.observe(element));
-    }
-
-  </script>
-</body>
-</html>
+<figcaption class="ticket"><div class="row"><b>Review first</b><span class="label">Fictional example · CAD</span></div>
+<div class="rank"><span>01</span>Queen West<div class="track"><i style="width:100%"></i></div><strong>+$18,000</strong></div>
+<div class="rank"><span>02</span>Midtown<div class="track"><i style="width:55%"></i></div><strong>+$9,900</strong></div></figcaption>
+</figure></section>
+<div class="band"><div class="wrap">
+<div class="flex"><svg viewBox="0 0 32 32"><rect x="4" y="3" width="24" height="26" rx="4"/><path d="M4 11h24M12 11v18M4 20h24"/></svg><div><b>Two periods per store</b><small>Sales and inventory loss in CAD</small></div></div>
+<div class="flex"><svg viewBox="0 0 32 32"><path d="M4 6h23v4H4zM4 15h17v4H4zM4 24h9v4H4z"/></svg><div><b>Ranked review list</b><small>See the largest dollar gaps first</small></div></div>
+<div class="flex"><svg viewBox="0 0 32 32"><path d="M6 3h13l7 7v19H6zM19 3v8h7M11 17h10M11 22h7"/></svg><div><b>One-page brief</b><small>Assign owners and next steps</small></div></div>
+</div></div>
+<section id="product" class="section white"><div class="wrap cols">
+<div><p class="eyebrow">Try a store review</p><h2>How much did sales growth explain?</h2>
+<p class="lede">If sales rise 20% and inventory loss rises 20%, the loss rate stays flat. Locivra shows what changed after accounting for sales.</p>
+<div class="example" id="evidence"><b>Try the Queen West example.</b> Change current loss to $25,200. The gap falls to zero because the store is back at its prior rate of 1.05%.</div>
+<div class="sample"><a class="text" href="sample.pdf" target="_blank" rel="noopener">See the seven-store report <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><p class="fine">Sample PDF · Fictional store figures</p></div></div>
+<div class="calculator"><div class="row calc-head"><h3>Loss gap calculator</h3><button class="reset" id="reset" type="button">Reset example</button></div>
+<div class="fields" id="fields">
+<label>Prior sales<span class="input">$<input id="sales0" type="text" inputmode="decimal" value="2,200,000" autocomplete="off" maxlength="18"></span></label>
+<label>Prior loss<span class="input">$<input id="loss0" type="text" inputmode="decimal" value="23,100" autocomplete="off" maxlength="18"></span></label>
+<label>Current sales<span class="input">$<input id="sales1" type="text" inputmode="decimal" value="2,400,000" autocomplete="off" maxlength="18"></span></label>
+<label>Current loss<span class="input">$<input id="loss1" type="text" inputmode="decimal" value="43,200" autocomplete="off" maxlength="18"></span></label>
+</div>
+<output class="result" for="sales0 loss0 sales1 loss1" aria-live="polite" id="result"><span class="row"><span id="direction">Above baseline</span><b id="gap">$18,000</b></span><p id="calculation">At the previous rate of 1.05%, the baseline is $25,200. The current rate is 1.80%.</p></output>
+<p class="fine">Use matching periods and the same inventory valuation method. A gap can come from count timing, transfers or changes in product mix. It does not establish theft or predict savings.</p>
+<noscript><p>Enable JavaScript to calculate your own numbers.</p></noscript>
+</div></div></section>
+<section class="section pilot" id="pilot"><div class="wrap cols"><div>
+<p class="eyebrow">Guided pilot</p><h2>Bring up to ten stores.</h2>
+<p class="lede">Work through your review with Alex Babb, Locivra’s founder. Leave with a short list your team can act on.</p>
+<div class="price"><strong>$249</strong><span>CAD · One-time fee</span></div>
+<div class="actions"><!--email_off--><a class="btn" href="mailto:alexbabb37@gmail.com?subject=Locivra%20pilot%20inquiry&amp;body=Hi%20Alex%2C%0A%0AI%27m%20interested%20in%20the%20CAD%20%24249%20pilot.%20Could%20we%20discuss%20how%20it%20would%20work%20for%20our%20stores%3F">Ask about a pilot <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><!--/email_off--><a class="text" href="pilot.pdf" target="_blank" rel="noopener">Pilot overview (PDF)</a></div>
+<p class="fine">No subscription. The 15-minute demo is free.</p></div>
+<ol class="steps"><li><span>01</span><div><h3>Prepare your figures</h3><p>Bring two comparable periods of net sales and inventory loss for each store. Store codes are enough. Leave out names and incident records.</p></div></li>
+<li><span>02</span><div><h3>Review the gaps together</h3><p>In a 45-minute session, compare stores and flag missing baselines. If stores tie for the last review slot, your team makes the call.</p></div></li>
+<li><span>03</span><div><h3>Assign the next checks</h3><p>Take away an editable comparison, a management brief and a record of owners and due dates. One follow-up review is included.</p></div></li></ol>
+</div></section>
+<section class="section faq" id="faq"><div class="wrap cols"><div><p class="eyebrow">FAQ</p><h2>Before you start</h2></div>
+<div>
+<details><summary>How is the loss gap calculated?</summary><p>Divide prior loss by prior sales, then multiply by current sales. Round that baseline to cents and subtract it from current loss. A positive result means recorded loss is higher than the old rate would imply. <a href="https://ecrloss.com/research-paper/measuring-retail-shrinkage/" target="_blank" rel="noopener noreferrer">ECR Retail Loss</a> discusses store-level measurement as a share of sales. Locivra developed the review order independently.</p></details>
+<details><summary>How does this differ from a spreadsheet?</summary><p>You can calculate the same gap in a spreadsheet. The pilot adds a guided check of which periods are comparable, a queue based on how many stores you can review, and a record of who will follow up. Compare it with your current process before deciding whether to continue.</p></details>
+<details><summary>What if a store is new?</summary><p>The pilot flags stores without comparable periods for a separate check. They stay out of the ranking until you have a suitable baseline. Missing history is different from zero loss.</p></details>
+<details><summary>Do I have to send you store data?</summary><p>No. This calculator runs in your browser. The pilot tool can run locally on your own device. You choose what to share during the walkthrough. Keep exported files private, since they are unencrypted. Please leave financial figures out of demo requests.</p></details>
+<details><summary>Does the review use neighbourhood crime data?</summary><p>The pilot includes optional Toronto context. Only your own store figures determine the dollar gaps. Neighbourhood counts cannot tell you what happened at a particular store.</p></details>
+</div></div></section>
+</main>
+<footer class="contact" id="contact"><div class="wrap">
+<div class="row"><div><h2>Book a 15-minute demo.</h2><p>We’ll use sample data. No preparation needed.</p></div>
+<!--email_off--><a class="btn" href="mailto:alexbabb37@gmail.com?subject=Locivra%20demo%20request&amp;body=Hi%20Alex%2C%0A%0ACould%20we%20schedule%20a%2015-minute%20Locivra%20demo%3F%0A%0ATimes%20that%20work%20for%20me%3A%20">Email Alex to book <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+<div class="actions"><a href="mailto:alexbabb37@gmail.com" id="email">alexbabb37@gmail.com</a><button class="copy" id="copy" hidden>Copy email</button><!--/email_off--></div>
+<div class="row end"><a class="brand" href="#top" aria-label="Locivra home"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M2 1h8v20l-8 8zM13 7h8v7L13 22zM5 31l8-8h17v8zM18 21l12-12v12z"/></svg>Locivra</a><div class="flex"><span>Alex Babb · Founder</span><a href="https://ca.linkedin.com/in/alexbabb-uofg" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div></div>
+</div></footer>
+<dialog id="movie" aria-label="Locivra example walkthrough"><div class="row"><b>How a seven-store review works</b><form method="dialog"><button aria-label="Close demo" autofocus>×</button></form></div><img id="film" alt="In a fictional seven-store review, Queen West and Midtown represent $27,900 of $33,600 in positive gaps. The manager assigns a store lead to reconcile losses and a district lead to verify transfers."><div class="row bottom"><a class="text" href="sample.pdf" target="_blank" rel="noopener">Read the sample report</a><button class="btn small" id="talk">Request a demo <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></dialog>
+<script>
+const byId=id=>document.getElementById(id);
+const movie=byId('movie'),film=byId('film');
+byId('watch').onclick=e=>{if(!movie.showModal)return;e.preventDefault();film.src='demo.gif';movie.showModal()};
+movie.onclose=()=>film.removeAttribute('src');
+byId('talk').onclick=()=>{movie.close();location.hash='contact';byId('contact').scrollIntoView()};
+movie.addEventListener('click',e=>{if(e.target===movie){const b=movie.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)movie.close()}});
+const copy=byId('copy');copy.hidden=false;
+copy.onclick=async()=>{try{await navigator.clipboard.writeText(byId('email').textContent);copy.textContent='Copied'}catch{const range=document.createRange();range.selectNodeContents(byId('email'));const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);copy.textContent='Email selected'}setTimeout(()=>copy.textContent='Copy email',2200)};
+const fields=[...document.querySelectorAll('#fields input')];
+const cash=cents=>'$'+(cents/100n).toLocaleString('en-CA')+(cents%100n?'.'+(cents%100n).toString().padStart(2,'0'):'');
+const rate=(loss,sales)=>{const n=Number(loss)/Number(sales)*100;return n>0&&n<.005?'under 0.01%':n.toLocaleString('en-CA',{minimumFractionDigits:2,maximumFractionDigits:2})+'%'};
+function read(el){
+ const s=el.value.trim().replace(/^\$\s*/,'');
+ if(!/^(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)(?:\.[0-9]{0,2})?$/.test(s))return null;
+ const [w,d='']=s.replaceAll(',','').split('.');
+ const c=BigInt(w)*100n+BigInt(d.padEnd(2,'0'));
+ return c>1000000000000n||(!c&&el.id.startsWith('sales'))?null:c
+}
+function refresh(){
+ const values=fields.map(el=>{const c=read(el);el.setAttribute('aria-invalid',String(c===null));return c});
+ const bad=values.includes(null);byId('result').classList.toggle('bad',bad);
+ const say=(title,n,desc)=>{byId('direction').textContent=title;byId('gap').textContent=n;byId('calculation').textContent=desc};
+ if(bad)return say('Check the amounts','—','Use positive sales and non-negative losses up to $10 billion, with up to two decimal places.');
+ const [p,q,s,l]=values;const baseline=(2n*q*s+p)/(2n*p),gap=l-baseline;
+ if(baseline>1000000000000n)return say('Check the amounts','—','The baseline exceeds $10 billion. Check the units for both periods.');
+ say(gap>0n?'Above baseline':gap<0n?'Below baseline':'At baseline',cash(gap<0n?-gap:gap),'At the previous rate of '+rate(q,p)+', the baseline is '+cash(baseline)+'. The current rate is '+rate(l,s)+'.');
+}
+fields.forEach(el=>{el.addEventListener('input',refresh);el.addEventListener('focus',()=>{const c=read(el);if(c!==null){el.value=cash(c).slice(1).replaceAll(',','');el.select()}});el.addEventListener('blur',()=>{const c=read(el);if(c!==null)el.value=cash(c).slice(1);refresh()})});
+byId('reset').onclick=()=>{fields.forEach(el=>el.value=el.defaultValue);refresh()};refresh();
+</script>
+</body></html>
