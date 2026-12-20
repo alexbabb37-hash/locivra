@@ -33,17 +33,19 @@ a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}button,i
 @media(max-width:450px){.ticket{padding:12px 14px;width:100%;left:0}.ticket b{font-size:14px}.ticket .row{margin-bottom:6px}.rank{font-size:13px;grid-template-columns:21px 85px 1fr 68px;padding:7px 0 3px}.rank strong{font-size:13px}.band small{display:none}.hero .actions{gap:14px}.hero .btn{padding:13px 15px}.text,.hero .btn{font-size:14px}.hero .text{gap:7px}.hero .shop{margin-bottom:18px}.art{padding-bottom:20px}.calculator{padding:15px}.ticket .label{font-size:9px}.contact .actions{gap:12px}}
 @media(max-width:370px){.hero .actions{gap:12px}.hero .btn,.hero .text{font-size:13px}.hero .btn{padding:12px}.btn.small{gap:6px;padding:8px}.ticket .label{font-size:8px}.hero .shop{margin-bottom:30px}.calculator .row{flex-wrap:wrap}.fields{grid-template-columns:1fr}.contact .actions{flex-wrap:wrap}.art{padding-bottom:22px}h1{font-size:40px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.choices{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 24px}.choices button{border-radius:30px;border:1px solid #abbfb4;padding:9px 15px;font-size:14px;font-weight:540}.choices button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:white}.choices button:hover{box-shadow:0 0 0 2px #95cda7}.math{font-size:14px;overflow-wrap:anywhere}.math div{padding:8px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px}.math span{color:var(--muted)}.math small{display:block;margin-top:9px;color:var(--muted)}#order{margin-top:17px}.qitem{display:grid;grid-template-columns:105px 1fr auto;gap:14px;align-items:center;border-top:1px solid var(--line);padding:15px 0;font-size:15px;color:var(--muted)}.qitem i{display:block;border-radius:5px;height:9px;background:#ced9cf}.qitem.chosen{color:var(--pine);font-weight:600}.qitem.chosen i{background:var(--leaf)}#coverage{margin:20px 0;max-width:435px}#queue .fine{margin-top:12px}#queue .row .fine{margin-top:0}#queue .text{color:var(--leaf)}.calculator,.cols>*{min-width:0;overflow-wrap:anywhere}#nextCheck{margin-top:5px}#result{overflow-wrap:anywhere}
+@media(max-width:540px){.choices button{font-size:13px;padding:9px 12px}.qitem{font-size:13px;gap:7px;grid-template-columns:90px 1fr auto}.math div{display:grid}.math b{font-weight:550}#queue .row{flex-wrap:wrap}}
 </style></head><body id="top">
 <header><nav class="wrap" aria-label="Main navigation"><a class="brand" href="#top" aria-label="Locivra home"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M2 1h8v20l-8 8zM13 7h8v7L13 22zM5 31l8-8h17v8zM18 21l12-12v12z"/></svg>Locivra</a>
 <div class="flex links"><a href="#product">Calculator</a><a href="sample.pdf" target="_blank" rel="noopener">Sample report</a><a href="#pilot">Pricing</a><a href="#faq">FAQ</a></div>
 <a class="btn small" href="#contact">Request a demo <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></nav></header>
 <main>
 <section class="hero wrap">
-<div><p class="eyebrow">Retail inventory loss</p>
+<div><p class="eyebrow">After your inventory count</p>
 <h1>Which stores need<br><em>a closer look?</em></h1>
-<p class="lede">See where inventory losses grew faster than sales. Locivra ranks the dollar gaps so your team can decide which stores to review first.</p>
+<p class="lede">Locivra compares each store’s inventory loss with its sales. See where the gap is biggest, what to check next and who will follow up.</p>
 <div class="actions"><a href="#product" class="btn">Try the calculator <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="text" href="demo.gif" id="watch"><span class="play"></span>Watch demo · 37s</a></div>
-<p class="fine sub">No sign-up. Your numbers stay in your browser.</p></div>
+<p class="fine sub">Free calculator · <a href="#pilot">CAD $249 guided review for up to 10 stores</a></p></div>
 <figure class="art"><svg class="shop" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 525" fill="none" aria-hidden="true">
 <defs>
  <pattern id="grid" patternUnits="userSpaceOnUse" width="84" height="42"><path d="M0 0 84 42M84 0 0 42" stroke="#aecab9" stroke-width=".85"/></pattern>
@@ -99,12 +101,14 @@ a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}button,i
 <div class="band"><div class="wrap">
 <div class="flex"><svg viewBox="0 0 32 32"><rect x="4" y="3" width="24" height="26" rx="4"/><path d="M4 11h24M12 11v18M4 20h24"/></svg><div><b>Two periods per store</b><small>Sales and inventory loss in CAD</small></div></div>
 <div class="flex"><svg viewBox="0 0 32 32"><path d="M4 6h23v4H4zM4 15h17v4H4zM4 24h9v4H4z"/></svg><div><b>Ranked review list</b><small>See the largest dollar gaps first</small></div></div>
-<div class="flex"><svg viewBox="0 0 32 32"><path d="M6 3h13l7 7v19H6zM19 3v8h7M11 17h10M11 22h7"/></svg><div><b>One-page brief</b><small>Assign owners and next steps</small></div></div>
+<div class="flex"><svg viewBox="0 0 32 32"><path d="M6 3h13l7 7v19H6zM19 3v8h7M11 17h10M11 22h7"/></svg><div><b>Management brief</b><small>Assign owners and next steps</small></div></div>
 </div></div>
 <section id="product" class="section white"><div class="wrap cols">
-<div><p class="eyebrow">Try a store review</p><h2>How much did sales growth explain?</h2>
-<p class="lede">If sales rise 20% and inventory loss rises 20%, the loss rate stays flat. Locivra shows what changed after accounting for sales.</p>
-<div class="example" id="evidence"><b>Try the Queen West example.</b> Change current loss to $25,200. The gap falls to zero because the store is back at its prior rate of 1.05%.</div>
+<div><p class="eyebrow">Try a store review</p><h2>Did losses rise faster than sales?</h2>
+<p class="lede">Start with two matching periods. Use net sales and the dollar value of inventory loss already recorded in your books. Your entries stay in this browser.</p>
+<div class="eyebrow">Try a fictional case · CAD</div>
+<div class="choices" id="cases"><button type="button" aria-pressed="true">Queen West</button><button type="button" aria-pressed="false">Same rate</button><button type="button" aria-pressed="false">Sales fell</button></div>
+<div class="example" id="evidence"><b>What to check next</b><p id="nextCheck"></p></div>
 <div class="sample"><a class="text" href="sample.pdf" target="_blank" rel="noopener">See the seven-store report <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><p class="fine">Sample PDF · Fictional store figures</p></div></div>
 <div class="calculator"><div class="row calc-head"><h3>Loss gap calculator</h3><button class="reset" id="reset" type="button">Reset example</button></div>
 <div class="fields" id="fields">
@@ -114,12 +118,20 @@ a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}button,i
 <label>Current loss<span class="input">$<input id="loss1" type="text" inputmode="decimal" value="43,200" autocomplete="off" maxlength="18"></span></label>
 </div>
 <output class="result" for="sales0 loss0 sales1 loss1" aria-live="polite" id="result"><span class="row"><span id="direction">Above baseline</span><b id="gap">$18,000</b></span><p id="calculation">At the previous rate of 1.05%, the baseline is $25,200. The current rate is 1.80%.</p></output>
-<p class="fine">Use matching periods and the same inventory valuation method. A gap can come from count timing, transfers or changes in product mix. It does not establish theft or predict savings.</p>
+<div class="math" id="math"></div><p class="fine">Use matching periods and the same inventory valuation method. A gap can come from count timing, transfers or changes in product mix. It does not establish theft or predict savings.</p>
 <noscript><p>Enable JavaScript to calculate your own numbers.</p></noscript>
 </div></div></section>
+<section id="queue" class="section"><div class="wrap cols">
+<div><p class="eyebrow">Seven fictional stores · CAD</p><h2>Who gets a follow-up first?</h2>
+<p class="lede">Four stores are above their own baselines, two are below and one is missing a prior count. Choose how many stores your team can review.</p>
+<div class="choices slots" aria-label="Review slots" id="slots"><button aria-pressed="false">1 store</button><button aria-pressed="true">2 stores</button><button aria-pressed="false">3 stores</button><button aria-pressed="false">4 stores</button></div>
+<p id="coverage" aria-live="polite"></p><a class="text" href="#pilot">See what the pilot includes <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+<div class="calculator"><div class="row"><h3>Review order</h3><span class="fine">Open gaps</span></div>
+<div id="order"></div><div class="example"><b>Queen West · Store lead</b><p>Match the stock count to posted transfers. Record any late entries before investigating the remaining difference.</p></div><p class="fine">The amounts show where to check records. They are not estimates of recoverable money.</p></div>
+</div></section>
 <section class="section pilot" id="pilot"><div class="wrap cols"><div>
 <p class="eyebrow">Guided pilot</p><h2>Bring up to ten stores.</h2>
-<p class="lede">Work through your review with Alex Babb, Locivra’s founder. Leave with a short list your team can act on.</p>
+<p class="lede">Work with Alex Babb for 45 minutes on your own device. Leave with an editable action register and a management brief. One follow-up is included.</p>
 <div class="price"><strong>$249</strong><span>CAD · One-time fee</span></div>
 <div class="actions"><!--email_off--><a class="btn" href="mailto:alexbabb37@gmail.com?subject=Locivra%20pilot%20inquiry&amp;body=Hi%20Alex%2C%0A%0AI%27m%20interested%20in%20the%20CAD%20%24249%20pilot.%20Could%20we%20discuss%20how%20it%20would%20work%20for%20our%20stores%3F">Ask about a pilot <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><!--/email_off--><a class="text" href="pilot.pdf" target="_blank" rel="noopener">Pilot overview (PDF)</a></div>
 <p class="fine">No subscription. The 15-minute demo is free.</p></div>
@@ -129,6 +141,7 @@ a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}button,i
 </div></section>
 <section class="section faq" id="faq"><div class="wrap cols"><div><p class="eyebrow">FAQ</p><h2>Before you start</h2></div>
 <div>
+<details><summary>What counts as inventory loss?</summary><p>Use the loss your team recorded after reconciling its physical count with its books. If you include damage or write-offs, apply that same rule in both periods and avoid counting them twice. Enter losses as positive CAD amounts. Mark inconsistent periods for review in the offline app.</p></details>
 <details><summary>How is the loss gap calculated?</summary><p>Divide prior loss by prior sales, then multiply by current sales. Round that baseline to cents and subtract it from current loss. A positive result means recorded loss is higher than the old rate would imply. <a href="https://ecrloss.com/research-paper/measuring-retail-shrinkage/" target="_blank" rel="noopener noreferrer">ECR Retail Loss</a> discusses store-level measurement as a share of sales. Locivra developed the review order independently.</p></details>
 <details><summary>How does this differ from a spreadsheet?</summary><p>You can calculate the same gap in a spreadsheet. The pilot adds a guided check of which periods are comparable, a queue based on how many stores you can review, and a record of who will follow up. Compare it with your current process before deciding whether to continue.</p></details>
 <details><summary>What if a store is new?</summary><p>The pilot flags stores without comparable periods for a separate check. They stay out of the ranking until you have a suitable baseline. Missing history is different from zero loss.</p></details>
@@ -164,14 +177,35 @@ function read(el){
 }
 function refresh(){
  const values=fields.map(el=>{const c=read(el);el.setAttribute('aria-invalid',String(c===null));return c});
+ byId('math').replaceChildren();byId('nextCheck').textContent='Check the four amounts to see a suggested next step.';
  const bad=values.includes(null);byId('result').classList.toggle('bad',bad);
  const say=(title,n,desc)=>{byId('direction').textContent=title;byId('gap').textContent=n;byId('calculation').textContent=desc};
  if(bad)return say('Check the amounts','—','Use positive sales and non-negative losses up to $10 billion, with up to two decimal places.');
  const [p,q,s,l]=values;const baseline=(2n*q*s+p)/(2n*p),gap=l-baseline;
  if(baseline>1000000000000n)return say('Check the amounts','—','The baseline exceeds $10 billion. Check the units for both periods.');
+ const signed=v=>(v<0n?'−':v>0n?'+':'')+cash(v<0n?-v:v);
+ const rows=[['Prior rate',cash(q)+' ÷ '+cash(p)+' ≈ '+rate(q,p)],['Baseline',cash(s)+' × ('+cash(q)+' ÷ '+cash(p)+') ≈ '+cash(baseline)],['Gap',cash(l)+' − '+cash(baseline)+' = '+signed(gap)]];
+ byId('math').innerHTML=rows.map(([k,v])=>'<div><span>'+k+'</span><b>'+v+'</b></div>').join('')+'<small>We use the full prior rate and round the baseline to cents.</small>';
+ byId('nextCheck').textContent=gap===0n?'The recorded loss matches the baseline to the cent. Continue routine checks.':gap<0n?'Loss is below the sales-adjusted baseline. Check for missing adjustments before treating it as an improvement.':s<p?'Sales fell. Check trading days and missing sales entries, then reconcile inventory adjustments.':s===p?'Sales were flat. Check write-offs and transfers posted near the count date.':'At the old rate, the increase in sales adds '+cash(baseline-q)+' to the baseline. Compare the remaining '+cash(gap)+' with write-offs and transfers by category.';
  say(gap>0n?'Above baseline':gap<0n?'Below baseline':'At baseline',cash(gap<0n?-gap:gap),'At the previous rate of '+rate(q,p)+', the baseline is '+cash(baseline)+'. The current rate is '+rate(l,s)+'.');
 }
 fields.forEach(el=>{el.addEventListener('input',refresh);el.addEventListener('focus',()=>{const c=read(el);if(c!==null){el.value=cash(c).slice(1).replaceAll(',','');el.select()}});el.addEventListener('blur',()=>{const c=read(el);if(c!==null)el.value=cash(c).slice(1);refresh()})});
-byId('reset').onclick=()=>{fields.forEach(el=>el.value=el.defaultValue);refresh()};refresh();
+const group=id=>[...byId(id).querySelectorAll('button')];
+function mark(id,index){group(id).forEach((el,i)=>el.setAttribute('aria-pressed',String(i===index)))}
+function scenario(index){
+ const values=[[2200000,23100,2400000,43200],[1000000,10000,1200000,12000],[1000000,10000,800000,10000]][index];
+ fields.forEach((el,i)=>el.value=values[i].toLocaleString('en-CA'));mark('cases',index);refresh()
+}
+group('cases').forEach((b,i)=>b.onclick=()=>scenario(i));
+fields.forEach(el=>el.addEventListener('input',()=>mark('cases',-1)));
+byId('reset').onclick=()=>scenario(0);refresh();
+const demoGaps=[['Queen West',18000],['Midtown',9900],['Yorkdale',4800],['Harbourfront',900]];
+function capacity(n){
+ const total=demoGaps.reduce((sum,item)=>sum+item[1],0),chosen=demoGaps.slice(0,n).reduce((sum,item)=>sum+item[1],0);
+ mark('slots',n-1);
+ byId('order').innerHTML=demoGaps.map(([name,value],i)=>'<div class="qitem '+(i<n?'chosen':'')+'"><span>'+name+'</span><span><i style="width:'+value/demoGaps[0][1]*100+'%"></i></span><b>+$'+value.toLocaleString('en-CA')+'</b></div>').join('');
+ byId('coverage').textContent=demoGaps.slice(0,n).map(x=>x[0]).join(' + ')+' account'+(n===1?'s':'')+' for $'+chosen.toLocaleString('en-CA')+' of $'+total.toLocaleString('en-CA')+' in open gaps ('+(chosen/total*100).toFixed(1)+'%).';
+}
+group('slots').forEach((b,i)=>b.onclick=()=>capacity(i+1));capacity(2);
 </script>
 </body></html>
